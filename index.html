@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌿 Environmental Science Reviewer | Grades 4-6</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff8f00;
+            --accent: #00838f;
+            --bg: #f1f8e9;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #546e7a;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --radius: 24px;
+            --transition: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 20% 30%, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .app-wrapper {
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .reviewer-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 22px 30px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 16px rgba(46, 125, 50, 0.35);
+        }
+
+        .reviewer-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.7rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer-header h1 span {
+            font-size: 1.9rem;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 8px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-stats .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-stats .stat-item .num {
+            background: #fff;
+            color: var(--primary-dark);
+            padding: 0 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            background: #fff;
+            padding: 4px 30px 16px 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .progress-bar-track {
+            background: #e8e8e8;
+            border-radius: 40px;
+            height: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            border-radius: 40px;
+            transition: width 0.6s ease;
+            position: relative;
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        .analysis-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1 1 120px;
+            border: none;
+            border-radius: 14px;
+            background: #dfeee0;
+            color: var(--primary-dark);
+            padding: 12px 16px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 10px rgba(46, 125, 50, 0.08);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.25);
+        }
+
+        .tab-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #e0e7e1;
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            margin-bottom: 18px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .mini-stat {
+            background: #f5faf5;
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 1px solid #deefd9;
+        }
+
+        .mini-stat .mini-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .mini-stat .mini-value {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .insight-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .insight-list li {
+            background: #f7f9f7;
+            border: 1px solid #e7eee7;
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .insight-list li strong {
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 640px) {
+            .analysis-tabs {
+                gap: 8px;
+            }
+            .tab-btn {
+                flex-basis: calc(50% - 8px);
+            }
+        }
+
+        /* ===== QUESTION CARD ===== */
+        .question-card {
+            background: var(--card-bg);
+            padding: 30px 32px 24px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: #e8f5e9;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+            align-self: flex-start;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 22px;
+            padding: 6px 0;
+        }
+
+        .question-text .passage {
+            display: block;
+            background: #f5f5f5;
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin: 12px 0 16px 0;
+            font-weight: 400;
+            font-size: 1rem;
+            border-left: 5px solid var(--primary-light);
+            color: #333;
+        }
+
+        /* ===== OPTIONS ===== */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border: 2.5px solid #e0e0e0;
+            border-radius: 16px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            position: relative;
+            user-select: none;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--primary-light);
+            background: #f1f8e9;
+            transform: translateX(4px);
+            box-shadow: 0 2px 12px rgba(76, 175, 80, 0.15);
+        }
+
+        .option-btn .letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #555;
+            flex-shrink: 0;
+            transition: all var(--transition);
+        }
+
+        .option-btn .option-text {
+            flex: 1;
+        }
+
+        /* States */
+        .option-btn.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+            animation: pop-correct 0.45s ease;
+        }
+
+        .option-btn.correct .letter {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: #ffebee;
+            animation: shake 0.4s ease;
+        }
+
+        .option-btn.wrong .letter {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .option-btn.reveal-correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .option-btn.reveal-correct .letter {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .option-btn.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        @keyframes pop-correct {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-10px);
+            }
+            40% {
+                transform: translateX(10px);
+            }
+            60% {
+                transform: translateX(-6px);
+            }
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        /* ===== FEEDBACK / EXPLANATION ===== */
+        .feedback-area {
+            margin: 6px 0 16px 0;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: #f5f5f5;
+            border-left: 6px solid #ccc;
+            display: none;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        .feedback-area.show {
+            display: block;
+        }
+
+        .feedback-area.correct-feedback {
+            border-left-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .feedback-area.wrong-feedback {
+            border-left-color: var(--danger);
+            background: #ffebee;
+        }
+
+        .feedback-area .fb-title {
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .feedback-area .fb-title .icon {
+            font-size: 1.3rem;
+        }
+
+        .feedback-area .fb-explain {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+            margin-top: 4px;
+        }
+
+        .feedback-area .fb-explain strong {
+            color: var(--primary-dark);
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e0e0e0;
+            color: #555;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .nav-btn.primary-btn {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .nav-btn.primary-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 24px rgba(46, 125, 50, 0.35);
+        }
+
+        .nav-btn.secondary-btn {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .nav-btn.secondary-btn:hover:not(:disabled) {
+            background: #e6a800;
+            box-shadow: 0 6px 24px rgba(255, 143, 0, 0.35);
+        }
+
+        .nav-btn .badge {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 0 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== RESULT SCREEN ===== */
+        .result-screen {
+            display: none;
+            background: var(--card-bg);
+            padding: 40px 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: fadeSlide 0.6s ease;
+        }
+
+        .result-screen.show {
+            display: block;
+        }
+
+        .result-screen .big-icon {
+            font-size: 4.5rem;
+            margin-bottom: 8px;
+        }
+
+        .result-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .result-screen .score-display {
+            font-size: 3.6rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            background: #e8f5e9;
+            display: inline-block;
+            padding: 6px 40px;
+            border-radius: 60px;
+            margin: 12px 0 16px;
+        }
+
+        .result-screen .score-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .result-screen .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .result-screen .result-stats .stat-box {
+            background: #f5f5f5;
+            padding: 12px 24px;
+            border-radius: 16px;
+            min-width: 100px;
+        }
+
+        .result-screen .result-stats .stat-box .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .result-screen .result-stats .stat-box .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .result-screen .result-stats .stat-box.correct-stat .stat-num {
+            color: var(--success);
+        }
+        .result-screen .result-stats .stat-box.wrong-stat .stat-num {
+            color: var(--danger);
+        }
+
+        .result-screen .result-message {
+            font-size: 1.05rem;
+            color: #444;
+            max-width: 500px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .result-screen .restart-btn {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 44px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: 0 6px 24px rgba(46, 125, 50, 0.30);
+        }
+
+        .result-screen .restart-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(46, 125, 50, 0.40);
+        }
+
+        /* ===== CONFETTI OVERLAY ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            animation: confetti-fall linear forwards;
+            opacity: 0.9;
+            border-radius: 2px;
+            transform: rotate(0deg);
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.4);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .reviewer-header {
+                padding: 16px 18px;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .reviewer-header h1 {
+                font-size: 1.3rem;
+                justify-content: center;
+            }
+            .header-stats {
+                justify-content: center;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+            }
+            .progress-container {
+                padding: 4px 16px 12px 16px;
+            }
+            .question-card {
+                padding: 20px 16px 18px;
+                min-height: 340px;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .option-btn {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+                gap: 10px;
+            }
+            .option-btn .letter {
+                width: 28px;
+                height: 28px;
+                font-size: 0.75rem;
+            }
+            .nav-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-btn {
+                justify-content: center;
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+            .feedback-area {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+            .result-screen {
+                padding: 28px 16px;
+            }
+            .result-screen .score-display {
+                font-size: 2.6rem;
+                padding: 4px 24px;
+            }
+            .result-screen .result-stats {
+                gap: 12px;
+            }
+            .result-screen .result-stats .stat-box {
+                padding: 8px 16px;
+                min-width: 70px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .reviewer-header h1 {
+                font-size: 1.1rem;
+            }
+            .header-stats {
+                font-size: 0.7rem;
+                gap: 8px;
+                padding: 6px 12px;
+            }
+            .question-text {
+                font-size: 0.9rem;
+            }
+            .option-btn {
+                font-size: 0.8rem;
+                padding: 10px 12px;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper" id="app">
+        <!-- HEADER -->
+        <header class="reviewer-header">
+            <h1><span>🌿</span> Eco-Reviewer</h1>
+            <div class="header-stats">
+                <span class="stat-item">📝 <span class="num" id="qNumDisplay">1</span>/<span id="totalQDisplay">100</span></span>
+                <span class="stat-item">✅ <span class="num" id="correctCount">0</span></span>
+                <span class="stat-item">❌ <span class="num" id="wrongCount">0</span></span>
+            </div>
+        </header>
+
+        <!-- PROGRESS -->
+        <div class="progress-container">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-label">
+                <span id="progressLabel">0% Complete</span>
+                <span id="answeredLabel">0 answered</span>
+            </div>
+        </div>
+
+        <div class="analysis-tabs" aria-label="Progress and performance tabs">
+            <button class="tab-btn active" data-tab="progress" type="button">📈 Progress</button>
+            <button class="tab-btn" data-tab="strength" type="button">✅ Strength</button>
+            <button class="tab-btn" data-tab="weakness" type="button">⚠️ Weakness</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-progress">
+            <div class="panel-grid" id="progressOverview"></div>
+        </div>
+        <div class="tab-panel" id="panel-strength">
+            <ul class="insight-list" id="strengthList"></ul>
+        </div>
+        <div class="tab-panel" id="panel-weakness">
+            <ul class="insight-list" id="weaknessList"></ul>
+        </div>
+
+        <!-- QUESTION CARD -->
+        <div class="question-card" id="questionCard">
+            <div class="question-number" id="qNumberBadge">Question 1</div>
+            <div class="question-text" id="qText">
+                <span id="qTextContent">Loading questions...</span>
+            </div>
+
+            <div class="options-grid" id="optionsContainer">
+                <!-- options injected by JS -->
+            </div>
+
+            <!-- FEEDBACK -->
+            <div class="feedback-area" id="feedbackArea">
+                <div class="fb-title"><span class="icon" id="fbIcon">✅</span> <span id="fbTitle">Correct!</span></div>
+                <div class="fb-explain" id="fbExplain">Explanation goes here.</div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="nav-controls">
+                <button class="nav-btn" id="prevBtn" disabled>⬅ Prev</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="nav-btn secondary-btn" id="shuffleBtn">🔀 Shuffle</button>
+                    <button class="nav-btn secondary-btn" id="resetBtn">🔄 Reset</button>
+                    <button class="nav-btn primary-btn" id="nextBtn">Next ➡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div class="result-screen" id="resultScreen">
+            <div class="big-icon">🏆</div>
+            <h2>You're Finished!</h2>
+            <div class="score-display" id="finalScore">0 / 100</div>
+            <div class="score-label">Your Score</div>
+            <div class="result-stats">
+                <div class="stat-box correct-stat">
+                    <div class="stat-num" id="finalCorrect">0</div>
+                    <div class="stat-label">✅ Correct</div>
+                </div>
+                <div class="stat-box wrong-stat">
+                    <div class="stat-num" id="finalWrong">0</div>
+                    <div class="stat-label">❌ Wrong</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="finalUnanswered">0</div>
+                    <div class="stat-label">⏭ Unanswered</div>
+                </div>
+            </div>
+            <div class="result-message" id="resultMessage">Great job! Keep learning and protecting our environment. 🌍</div>
+            <button class="restart-btn" id="restartBtn">🔄 Try Again</button>
+        </div>
+    </div>
+
+    <!-- CONFETTI CONTAINER -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // =========================================================================
+        // DATA: 100 PISA-LEVEL QUESTIONS with options, correct answer, and explanation
+        // =========================================================================
+        const baseQuestions = [{
+            id: 1,
+            text: 'Farmers in a province in the Philippines plant rice seedlings in fields that were once natural grasslands. They use irrigation canals to bring water to the fields, add fertilizer to help the rice grow, and remove weeds that compete with the rice plants. Why would scientists classify this rice field as an "artificial ecosystem" rather than a "natural ecosystem"?',
+            options: [
+                'Because it contains both plants and animals',
+                'Because humans have significantly changed and control the environment',
+                'Because it produces food for people',
+                'Because it has water and soil'
+            ],
+            correct: 1,
+            explanation: 'An artificial ecosystem is one that humans have significantly modified or created. The rice field was once a natural grassland, but farmers changed it by planting rice, controlling water flow, adding fertilizers, and removing weeds. These human interventions make it artificial. Natural ecosystems like forests or grasslands develop and function without human control.'
+        }, {
+            id: 2,
+            text: 'A pond in a barangay provides food (insects and small fish), water, and shelter (lily pads and underwater plants) for a population of frogs. The frogs depend on the pond for their survival. In science, what do we call the pond in relation to the frogs?',
+            options: [
+                'Its ecosystem',
+                'Its habitat',
+                'Its community',
+                'Its niche'
+            ],
+            correct: 1,
+            explanation: 'A habitat is the natural home or environment where an organism lives and gets everything it needs to survive—food, water, shelter, and space. The pond provides all these for the frogs, so it is their habitat. An ecosystem includes both living and non-living things interacting. A community is all the different populations living together. A niche is the role an organism plays in its ecosystem.'
+        }, {
+            id: 3,
+            text: 'A Grade 5 class visits a mangrove swamp along the coast of Zamboanga del Sur. They observe: the water is salty, mangrove roots are submerged, young fish swim among the roots, crabs crawl on the mud, and the air temperature is 32°C. Which of the following is a biotic component of this ecosystem? Explain why.',
+            options: [
+                'The saltiness of the water',
+                'The temperature of the air',
+                'The fish swimming among the roots',
+                'The mud on the ground'
+            ],
+            correct: 2,
+            explanation: 'Biotic components are the living parts of an ecosystem—plants, animals, fungi, and microorganisms. The fish swimming among the roots are living organisms, so they are biotic. The saltiness of water, air temperature, and mud are all abiotic (non-living) components. Abiotic factors include sunlight, temperature, water, soil, and minerals that affect living organisms.'
+        }, {
+            id: 4,
+            text: 'A forest on a mountain slope protects a community below from flooding and landslides. The trees\' roots hold the soil together, and the forest canopy slows down rainfall. A company proposes to cut down the forest to build a housing subdivision. What would most likely happen to the community if the forest is completely cut down?',
+            options: [
+                'The air quality in the area would improve',
+                'The risk of landslides and floods would increase',
+                'More wildlife habitats would be created',
+                'The temperature would decrease'
+            ],
+            correct: 1,
+            explanation: 'Tree roots hold soil in place, preventing erosion. When trees are removed, the soil becomes loose and can be washed away by rain, causing landslides and floods. The forest canopy also slows rainfall, allowing water to soak into the ground. Without trees, water runs off quickly, causing flooding. This is why deforestation increases disaster risk—exactly what happens in many parts of the Philippines after illegal logging.'
+        }, {
+            id: 5,
+            text: 'A student sets up two potted plants: Plant A is placed inside a dark cabinet. Plant B is placed on a sunny windowsill. The student measures the temperature and light levels in both locations every day for one week. After 7 days, the student observes the plants\' growth. What part of the ecosystem is the student investigating? What specific abiotic factors is the student measuring?',
+            options: [
+                'Biotic components — measuring the plants\' growth',
+                'Abiotic components — measuring temperature and light',
+                'Decomposers — measuring soil nutrients',
+                'Food chain — measuring energy flow'
+            ],
+            correct: 1,
+            explanation: 'The student is investigating abiotic (non-living) factors—specifically temperature and light. Abiotic factors are physical and chemical non-living components that affect living organisms. In this experiment, the student wants to see how light (and temperature) affect plant growth. The plants (biotic) are the subjects, but what is being investigated is the effect of abiotic factors on them.'
+        }, {
+            id: 6,
+            text: 'Study the food chain: Grass → Grasshopper → Frog → Snake → Eagle. In this food chain, which organism is the producer? What is the role of a producer in an ecosystem?',
+            options: [
+                'Grass — it makes its own food through photosynthesis',
+                'Grasshopper — it eats the grass',
+                'Frog — it eats the grasshopper',
+                'Eagle — it is at the top of the food chain'
+            ],
+            correct: 0,
+            explanation: 'Producers, like grass, are organisms that make their own food using sunlight through photosynthesis. They are the foundation of every food chain because they convert sunlight into chemical energy (sugar) that other organisms can use. Without producers, no consumer could survive. Grass is the only producer in this food chain; all other organisms are consumers that eat other organisms.'
+        }, {
+            id: 7,
+            text: 'Study the food chain: Grass → Grasshopper → Frog → Snake → Eagle. The grasshopper eats the grass. What is the grasshopper\'s role in this food chain?',
+            options: [
+                'Producer — it makes its own food',
+                'Consumer — it eats the producer for energy',
+                'Decomposer — it breaks down dead material',
+                'Abiotic factor — it is non-living'
+            ],
+            correct: 1,
+            explanation: 'The grasshopper is a primary consumer (herbivore) because it eats the producer (grass) to get energy. Consumers cannot make their own food; they must eat other organisms. The grasshopper is the first consumer in this chain, followed by the frog (secondary consumer), snake (tertiary consumer), and eagle (quaternary consumer). Energy flows from the producer to each level of consumer.'
+        }, {
+            id: 8,
+            text: 'Study the food chain: Grass → Grasshopper → Frog → Snake → Eagle. Which organism eats the frog? Use evidence from the food chain to support your answer.',
+            options: [
+                'Grasshopper — it eats plants',
+                'Snake — the arrow points from frog to snake',
+                'Eagle — it eats snakes, not frogs',
+                'Fungi — it breaks down dead organisms'
+            ],
+            correct: 1,
+            explanation: 'In a food chain, arrows show the direction of energy flow—from the organism being eaten to the organism that eats it. The arrow points from Frog → Snake, which means the snake eats the frog. The snake is a predator of the frog. The eagle eats the snake, not the frog directly. This shows how energy moves up the food chain.'
+        }, {
+            id: 9,
+            text: 'Study the food chain: Grass → Grasshopper → Frog → Snake → Eagle. The eagle dies of natural causes. Its body falls to the forest floor. What group of organisms will break down the eagle\'s body and return nutrients to the soil? Describe what would happen if these organisms were absent from the ecosystem.',
+            options: [
+                'Producers — they would use the eagle for photosynthesis',
+                'Consumers — they would eat the eagle\'s body',
+                'Decomposers — they break down dead matter and recycle nutrients',
+                'Abiotic components — they would decompose the body physically'
+            ],
+            correct: 2,
+            explanation: 'Decomposers (like bacteria, fungi, and earthworms) break down dead organisms and waste, returning nutrients to the soil. If decomposers were absent, dead organisms would pile up, nutrients would not be recycled, and plants (producers) would not have the nutrients they need to grow. The entire ecosystem would collapse because nutrients would be locked in dead bodies and not available for new life.'
+        }, {
+            id: 10,
+            text: 'Study the organisms: Grass makes its own food using sunlight. Grasshopper eats grass. Frog eats grasshoppers. Snake eats frogs. Which of the following shows the correct flow of energy in this Philippine field ecosystem?',
+            options: [
+                'Frog → Grass → Snake',
+                'Grass → Grasshopper → Frog',
+                'Eagle → Snake → Grass',
+                'Grasshopper → Grass → Frog'
+            ],
+            correct: 1,
+            explanation: 'Energy flows from producers to consumers in a one-way direction. Grass (producer) is eaten by the grasshopper (primary consumer), which is eaten by the frog (secondary consumer). The arrows show the direction of energy flow—from the organism being eaten to the one that eats it. Option B correctly shows Grass → Grasshopper → Frog, matching the energy flow from producer to primary consumer to secondary consumer.'
+        }, {
+            id: 11,
+            text: 'Which of these is an example of an artificial ecosystem created by humans? Explain your reasoning.',
+            options: [
+                'Coral reef — formed naturally by coral polyps',
+                'Mangrove swamp — a natural coastal ecosystem',
+                'Dam — built by humans to create a reservoir',
+                'Forest — a natural ecosystem'
+            ],
+            correct: 2,
+            explanation: 'A dam is an artificial ecosystem because humans built it to create a reservoir for water storage, electricity, or irrigation. It did not form naturally—it was constructed by people. Coral reefs, mangrove swamps, and forests are all natural ecosystems that developed without human intervention (though they can be damaged by human activities).'
+        }, {
+            id: 12,
+            text: 'Coral reefs are often called the "rainforests of the sea." They cover less than 1% of the ocean floor but support about 25% of all marine species. Why are coral reefs compared to rainforests?',
+            options: [
+                'Because they contain many underwater trees',
+                'Because they are home to a highly diverse variety of life',
+                'Because they prevent soil erosion on land',
+                'Because they are the main source of freshwater'
+            ],
+            correct: 1,
+            explanation: 'Coral reefs are compared to rainforests because of their incredible biodiversity—they are home to thousands of species of fish, invertebrates, and plants, despite covering a tiny area. Both coral reefs and rainforests are biodiversity hotspots. The term "biodiversity" means the variety of all life forms in an ecosystem, and both ecosystems have exceptionally high biodiversity.'
+        }, {
+            id: 13,
+            text: 'Mangrove swamps are coastal ecosystems found in many parts of the Philippines. They have trees with special roots that can survive in saltwater. These roots trap sediment and protect coastlines from waves and storm surges. Mangroves also serve as breeding and nursery grounds for many fish species. What is the primary importance of mangrove swamps to coastal communities?',
+            options: [
+                'They provide wood for building houses',
+                'They protect coastlines and serve as fish breeding grounds',
+                'They are good locations for building resorts',
+                'They provide freshwater for drinking'
+            ],
+            correct: 1,
+            explanation: 'Mangroves are vital for coastal protection—their roots trap sediment, reduce wave energy, and absorb storm surges, protecting communities from typhoons and flooding. They also serve as nursery grounds where young fish grow safely before moving to deeper waters. This supports local fisheries and food security. These ecosystem services are far more valuable than using mangroves for wood or building.'
+        }, {
+            id: 14,
+            text: 'Seagrass beds are underwater meadows found in shallow coastal waters. They provide food for sea turtles and dugongs. Small fish and invertebrates hide among the seagrass leaves to escape predators. What is the primary role of seagrass beds in the marine environment?',
+            options: [
+                'They increase the water temperature',
+                'They provide food and shelter for marine animals',
+                'They produce industrial waste',
+                'They are non-living components of the ecosystem'
+            ],
+            correct: 1,
+            explanation: 'Seagrass beds are critical habitats that provide both food (for grazers like sea turtles and dugongs) and shelter (for small fish and invertebrates hiding from predators). They also stabilize sediments, improve water quality, and absorb carbon dioxide. Like mangroves and coral reefs, seagrass beds are productive and important marine ecosystems.'
+        }, {
+            id: 15,
+            text: 'Which of the following is considered a natural ecosystem? Explain why.',
+            options: [
+                'Rice field — planted by farmers',
+                'Subdivision — built by humans',
+                'Grassland — formed naturally without human intervention',
+                'Wheat field — planted and harvested by farmers'
+            ],
+            correct: 2,
+            explanation: 'A grassland is a natural ecosystem because it formed naturally through ecological processes without human control. Grasses are the dominant vegetation, and the ecosystem supports a variety of herbivores and predators. Rice fields, subdivisions, and wheat fields are all artificial ecosystems because humans created or significantly modified them for their own purposes.'
+        }, {
+            id: 16,
+            text: 'The Philippines is one of 17 megadiverse countries in the world. It is considered a biodiversity hotspot. The country has more than 52,000 described species, including many that are found nowhere else on Earth. What does the term "biodiversity" refer to? Why is the Philippines considered a "biodiversity hotspot"?',
+            options: [
+                'The process of cutting down forests',
+                'A type of artificial ecosystem',
+                'The variety of all life forms on Earth',
+                'The natural home of a single animal'
+            ],
+            correct: 2,
+            explanation: 'Biodiversity means the variety of all life forms on Earth—including plants, animals, fungi, and microorganisms—and the ecosystems they form. The Philippines is a biodiversity hotspot because it has an exceptionally high number of species, many of which are endemic (found nowhere else). However, these species are threatened by habitat loss, making conservation critical.'
+        }, {
+            id: 17,
+            text: 'Which of these activities is a major threat to biodiversity? Explain how this activity threatens biodiversity.',
+            options: [
+                'Reforestation — planting trees in deforested areas',
+                'Deforestation — clearing forests for other land uses',
+                'Recycling — turning waste into new products',
+                'Composting — turning organic waste into fertilizer'
+            ],
+            correct: 1,
+            explanation: 'Deforestation is a major threat to biodiversity because it destroys habitats, forcing species to relocate or die. When forests are cleared, the plants and animals that lived there lose their homes, food sources, and breeding grounds. This leads to population declines and extinctions. Reforestation, recycling, and composting are all environmentally beneficial activities.'
+        }, {
+            id: 18,
+            text: 'In some parts of the world, rare plants and animals are captured and sold illegally. Parrots, orchids, sea turtles, and pangolins are among the species most affected. What is the term for the illegal buying and selling of rare plants and animals? Why is this activity harmful to biodiversity?',
+            options: [
+                'Illegal wildlife trade — it reduces populations of rare species',
+                'Biodiversity hotspot — an area with high biodiversity',
+                'Waste segregation — separating waste materials',
+                'Habitat conservation — protecting natural habitats'
+            ],
+            correct: 0,
+            explanation: 'Illegal wildlife trade involves capturing and selling rare plants and animals, often as pets, for traditional medicine, or for their body parts. This reduces wild populations, pushing species closer to extinction. It also disrupts ecosystems because each species plays a role—removing one can affect many others. This is a serious threat to biodiversity worldwide.'
+        }, {
+            id: 19,
+            text: 'Which of the following human activities is a threat to wildlife habitats? Describe one way it can destroy habitats.',
+            options: [
+                'Planting vegetables — provides food for people',
+                'Recycling paper — conserves resources',
+                'Pollution — releases harmful substances into the environment',
+                'Following safety codes — keeps people safe'
+            ],
+            correct: 2,
+            explanation: 'Pollution is a major threat to wildlife habitats. Chemicals, plastics, and waste released into air, water, and soil can poison organisms, destroy breeding grounds, and make habitats uninhabitable. For example, chemical runoff from farms can create "dead zones" in rivers and oceans where aquatic life cannot survive. Pollution directly harms biodiversity.'
+        }, {
+            id: 20,
+            text: 'Scientists have identified several threats to wildlife: hunting, climate change, habitat loss, and pollution. Which of these is considered the greatest threat to wildlife resources? Justify your answer.',
+            options: [
+                'Hunting — reduces animal populations directly',
+                'Climate change — alters weather patterns globally',
+                'Habitat loss — destroys the places where animals live',
+                'Pollution — contaminates air, water, and soil'
+            ],
+            correct: 2,
+            explanation: 'Habitat loss is widely considered the greatest threat to wildlife because when an animal loses its habitat, it loses everything—food, water, shelter, and breeding grounds. Unlike hunting or pollution (which can be reduced), habitat loss is often permanent. As human populations grow, more land is converted for agriculture, housing, and industry, destroying the natural habitats that wildlife depends on.'
+        }, {
+            id: 21,
+            text: 'Maria has an empty glass jar that she was going to throw away. Instead, she cleans it and uses it as a pencil holder on her desk. Which of the 5Rs is Maria practicing? Why is this better for the environment than throwing the jar away?',
+            options: [
+                'Reduce — she is using less glass',
+                'Reuse — she is using the jar again without changing it',
+                'Recycle — she is turning it into a new product',
+                'Repair — she is fixing a broken item'
+            ],
+            correct: 1,
+            explanation: 'Reuse means using an item again for the same or a different purpose without processing it into a new material. Maria is reusing the glass jar as a pencil holder. This is better than throwing it away because it reduces the amount of waste going to landfills, saves the energy and resources that would be needed to make a new pencil holder or recycle the glass, and extends the life of the jar.'
+        }, {
+            id: 22,
+            text: 'Every day, Jose brings a reusable water bottle to school. He fills it with water from home instead of buying bottled water from the school canteen. Which of the 5Rs is Jose practicing? How does this help reduce waste?',
+            options: [
+                'Rot — he is composting the bottle',
+                'Repair — he is fixing the bottle',
+                'Reduce — he is reducing the number of plastic bottles used',
+                'Refuse — he is refusing to drink water'
+            ],
+            correct: 2,
+            explanation: 'Reduce means using less of something. By using a reusable water bottle, Jose is reducing the number of single-use plastic bottles that would otherwise be bought and thrown away. This reduces plastic waste, saves resources used to manufacture new bottles, and helps protect the environment from plastic pollution. Every reusable bottle used can save hundreds of plastic bottles per year.'
+        }, {
+            id: 23,
+            text: 'A group of students collects candy wrappers from their classmates. They wash the wrappers, cut them into strips, and weave them together to make a new bag. What waste management practice are the students demonstrating? What is the difference between "recycling" and "reusing"?',
+            options: [
+                'Recycle — they are turning waste into a new product',
+                'Reduce — they are using fewer wrappers',
+                'Repair — they are fixing broken items',
+                'Rot — they are composting the wrappers'
+            ],
+            correct: 0,
+            explanation: 'The students are recycling because they are taking waste materials (candy wrappers) and processing them into a new product (a bag). Recycling involves transforming waste into something new. Reuse, on the other hand, means using an item again in its current form without changing it—like using a glass jar as a pencil holder. Both are important waste reduction strategies.'
+        }, {
+            id: 24,
+            text: 'Ana\'s school shoe has a broken sole. Instead of buying a new pair, she takes it to a cobbler (shoe repair shop) to have the sole fixed. Which of the 5Rs is Ana practicing? Why is repairing better for the environment than buying new items?',
+            options: [
+                'Recycle — she is making a new shoe',
+                'Repair — she is fixing the broken shoe',
+                'Refuse — she is refusing to wear shoes',
+                'Reuse — she is using the shoe in a different way'
+            ],
+            correct: 1,
+            explanation: 'Repair means fixing broken items so they can be used again. Ana is repairing her shoe instead of buying a new one. This is better for the environment because it reduces the demand for new resources (leather, rubber, energy) needed to make a new pair of shoes, and it keeps the old shoe out of the landfill. Repairing extends the life of products and reduces waste.'
+        }, {
+            id: 25,
+            text: 'A Grade 5 class collects fruit peels and vegetable scraps from their school canteen. They place these materials in a compost bin with soil and earthworms. After several weeks, the materials break down into a dark, rich soil-like material that they use to fertilize their school garden. Which of the 5Rs is the class practicing? What scientific process is happening in the compost bin?',
+            options: [
+                'Repair — they are fixing the food scraps',
+                'Reduce — they are using fewer vegetables',
+                'Rot (Composting) — they are letting organic matter decompose',
+                'Reuse — they are using the scraps as food again'
+            ],
+            correct: 2,
+            explanation: 'The class is practicing "Rot" (composting)—allowing biodegradable waste to decompose naturally into nutrient-rich soil. In the compost bin, microorganisms (bacteria, fungi) and earthworms break down the organic matter through decomposition. This returns nutrients to the soil, reduces methane emissions from landfills (where organic waste decomposes without oxygen), and creates free fertilizer for plants.'
+        }, {
+            id: 26,
+            text: 'Carlo goes to a juice stand and orders fresh buko juice. The vendor offers him a plastic straw. Carlo says, "No, thank you. I don\'t need a straw," and drinks directly from the cup. Which of the 5Rs is Carlo practicing? Why is refusing single-use plastics important?',
+            options: [
+                'Refuse — he is saying no to an unnecessary item',
+                'Recycle — he is recycling the straw',
+                'Repair — he is fixing the straw',
+                'Rot — he is composting the straw'
+            ],
+            correct: 0,
+            explanation: 'Refuse means saying "no" to items you don\'t need—especially single-use plastics like straws, bags, and utensils. By refusing the straw, Carlo prevents unnecessary plastic waste. Single-use plastics are a major environmental problem because they are used for minutes but can persist in the environment for hundreds of years, harming wildlife and polluting ecosystems. Refusing is the most effective way to reduce waste.'
+        }, {
+            id: 27,
+            text: 'Before putting paper in the recycling bin, a student uses both sides of the paper for writing and drawing. Which of the 5Rs is the student practicing? How does using both sides of paper help conserve natural resources?',
+            options: [
+                'Reduce — he is reducing paper use by using both sides',
+                'Reuse — he is reusing the paper',
+                'Repair — he is fixing the paper',
+                'Rot — he is composting the paper'
+            ],
+            correct: 0,
+            explanation: 'Using both sides of paper is a form of reduction—using less paper overall. This helps conserve natural resources because paper is made from trees. By using both sides, the student reduces the number of sheets of paper needed, which means fewer trees are cut down, less water and energy are used in paper production, and less waste is generated. It\'s a simple but effective way to practice the 5Rs.'
+        }, {
+            id: 28,
+            text: 'In some communities, old newspapers are soaked in water, rolled into logs, and dried to make paper charcoal. This paper charcoal can be used for cooking instead of cutting trees for firewood. What waste management practice does this describe? What are two environmental benefits of using paper charcoal instead of cutting trees for firewood?',
+            options: [
+                'Reducing — using fewer newspapers',
+                'Repairing — fixing the newspapers',
+                'Recycling — turning old newspapers into a new product (charcoal)',
+                'Refusing — refusing to use firewood'
+            ],
+            correct: 2,
+            explanation: 'This is recycling because old newspapers (waste) are being transformed into a new product—paper charcoal. The environmental benefits are: 1) It reduces waste by giving old newspapers a new use, and 2) It reduces deforestation because people use paper charcoal instead of cutting trees for firewood. This helps protect forests, conserve biodiversity, and reduce carbon emissions from burning wood.'
+        }, {
+            id: 29,
+            text: 'Instead of using single-use plastic bags to pack her lunch every day, a student uses a reusable lunch box. Which of the 5Rs is the student practicing? Calculate: If the student uses a reusable lunch box for 200 school days instead of one plastic bag each day, how many plastic bags does the student save from being thrown away?',
+            options: [
+                'Reduce — she is reducing plastic bag use; she saves 200 bags per year',
+                'Reuse — she is reusing the lunch box; she saves 200 bags',
+                'Recycle — she is recycling the plastic bags',
+                'Repair — she is fixing the lunch box'
+            ],
+            correct: 0,
+            explanation: 'The student is practicing "Reduce" by using fewer plastic bags. Calculation: 1 plastic bag per day × 200 school days = 200 plastic bags saved per year. This significantly reduces plastic waste. Reducing is the most effective of the 5Rs because it prevents waste from being created in the first place, unlike recycling or reusing which deal with waste that has already been created.'
+        }, {
+            id: 30,
+            text: 'A family notices that their faucet is dripping. Instead of ignoring it, they call a plumber to fix the leak. Fixing the leak saves about 20 liters of water per day. Which of the 5Rs is the family practicing? How much water would be saved in one week (7 days) if the leak is fixed?',
+            options: [
+                'Recycle — they are recycling the water',
+                'Repair — they are fixing the broken faucet; 140 liters saved per week',
+                'Rot — they are composting the water',
+                'Refuse — they are refusing to use water'
+            ],
+            correct: 1,
+            explanation: 'The family is practicing "Repair" by fixing the broken faucet. Repairing saves resources (in this case, water) and prevents waste. Calculation: 20 liters per day × 7 days = 140 liters saved per week. This shows how small repairs can have a big impact—fixing leaks in homes and schools is an important way to conserve water and protect the environment.'
+        }, {
+            id: 31,
+            text: 'Which of the following is a biodegradable waste material? What does "biodegradable" mean? Describe what happens to biodegradable waste over time.',
+            options: [
+                'Plastic bottle — it is biodegradable',
+                'Food scraps (fruit peels, vegetable leftovers) — they decompose naturally',
+                'Styrofoam cup — it breaks down quickly',
+                'Glass shard — it rots in the soil'
+            ],
+            correct: 1,
+            explanation: 'Food scraps are biodegradable, meaning they can be broken down naturally by microorganisms (bacteria, fungi) and earthworms into simpler, non-toxic substances. Over time, biodegradable waste decomposes into water, carbon dioxide, and organic matter (compost) that enriches the soil. This is why composting is a great way to handle food waste. In contrast, plastic, Styrofoam, and glass are non-biodegradable—they do not decompose naturally and persist in the environment.'
+        }, {
+            id: 32,
+            text: 'Some waste materials decompose (rot) easily when left in the environment. Other materials do not decompose easily and can remain in the environment for hundreds of years. What type of waste does NOT decompose or rot easily? Give two examples and explain why they are harmful.',
+            options: [
+                'Paper — it decomposes easily',
+                'Wood — it decomposes slowly but naturally',
+                'Non-biodegradable — materials like plastic and glass do not decompose',
+                'Biodegradable — it decomposes quickly'
+            ],
+            correct: 2,
+            explanation: 'Non-biodegradable waste does not decompose naturally. Examples include plastic bottles and glass. They are harmful because they accumulate in the environment, take hundreds to thousands of years to break down, release toxic chemicals as they degrade, and can be ingested by wildlife, causing injury or death. They also take up valuable space in landfills and contribute to pollution.'
+        }, {
+            id: 33,
+            text: 'Which material is classified as non-biodegradable? Explain why this material does not decompose easily.',
+            options: [
+                'Banana peel — it decomposes quickly',
+                'Fallen leaves — they decompose naturally',
+                'Metal can — it does not break down in the environment',
+                'Cardboard box — it decomposes easily'
+            ],
+            correct: 2,
+            explanation: 'A metal can is non-biodegradable because metals do not decompose naturally. They can corrode (rust) over time, but this is a slow chemical process, not decomposition by microorganisms. Metal cans can remain in the environment for hundreds of years, taking up space and potentially leaching metals into the soil and water. While metal is highly recyclable, when improperly disposed of, it contributes to long-term pollution.'
+        }, {
+            id: 34,
+            text: 'Styrofoam is commonly used for food containers and packaging. It is lightweight, cheap, and provides good insulation. However, Styrofoam does not biodegrade. It can remain in the environment for hundreds of years. When it breaks down, it forms small pieces that can be eaten by animals. Why is Styrofoam considered a major problem for the environment? Describe two environmental problems caused by Styrofoam waste.',
+            options: [
+                'It rots too quickly in the soil',
+                'It is a highly biodegradable material',
+                'It is non-biodegradable and does not decompose easily',
+                'It is the best material for making compost'
+            ],
+            correct: 2,
+            explanation: 'Styrofoam (expanded polystyrene) is a major environmental problem because it is non-biodegradable—it does not decompose naturally. Two major problems: 1) It persists in the environment for hundreds of years, taking up space in landfills and littering landscapes and waterways. 2) It breaks down into microplastics that animals mistake for food, causing injury, starvation, and death. Additionally, Styrofoam production uses petroleum and releases toxic chemicals.'
+        }, {
+            id: 35,
+            text: 'Which material is biodegradable and suitable for composting? Explain what happens to this material in a compost pile and how this benefits the soil.',
+            options: [
+                'Plastic wrappers — they are biodegradable',
+                'Old batteries — they are good for compost',
+                'Dried leaves — they decompose into nutrient-rich humus',
+                'Aluminum foil — it breaks down in soil'
+            ],
+            correct: 2,
+            explanation: 'Dried leaves are biodegradable and excellent for composting. In a compost pile, microorganisms break down the leaves through decomposition, transforming them into dark, crumbly humus (finished compost). This compost is rich in nutrients like nitrogen, phosphorus, and potassium. When added to soil, it improves soil structure, helps retain moisture, and provides essential nutrients for plant growth—reducing the need for chemical fertilizers.'
+        }, {
+            id: 36,
+            text: 'A household separates their waste into two bins: Green bin: food scraps, fruit peels, and garden waste. Blue bin: plastic bottles, glass, paper, and metal cans. What is the process of separating biodegradable waste from non-biodegradable waste called? Why is waste segregation important?',
+            options: [
+                'Pollution — it harms the environment',
+                'Segregation — it allows proper treatment of different waste types',
+                'Deforestation — it clears forests for waste disposal',
+                'Global warming — it contributes to climate change'
+            ],
+            correct: 1,
+            explanation: 'Waste segregation is the process of separating different types of waste at the source (like homes and schools). It is important because: 1) Biodegradable waste can be composted, reducing landfill waste and creating fertilizer. 2) Non-biodegradable recyclables (plastic, glass, metal, paper) can be processed into new products, conserving resources. 3) Hazardous waste can be handled safely. Segregation is the first step in proper waste management and makes recycling and composting much more effective.'
+        }, {
+            id: 37,
+            text: 'What is the specific definition of "Recycle"? Give one example of a material that can be recycled and describe what new product it can become.',
+            options: [
+                'To use less of something',
+                'To fix broken items',
+                'To turn waste into new products',
+                'To say no to unnecessary items'
+            ],
+            correct: 2,
+            explanation: 'Recycle means processing waste materials into new products. For example, paper can be recycled into new paper products, plastic bottles can be recycled into new plastic items or even fabric, glass can be recycled into new glass containers, and aluminum cans can be recycled into new aluminum products. Recycling conserves resources, saves energy, reduces pollution, and decreases the amount of waste sent to landfills.'
+        }, {
+            id: 38,
+            text: '"All waste materials can be recycled." Is this statement acceptable? Justify your answer using scientific reasoning.',
+            options: [
+                'Yes, everything can be made into something new',
+                'No, only certain materials like paper, plastic, glass, and metal can be recycled',
+                'Yes, including food scraps and hazardous waste',
+                'No, because nothing can actually be recycled'
+            ],
+            correct: 1,
+            explanation: 'The statement is not acceptable because not all waste can be recycled. Only certain materials—such as paper, plastic, glass, and metal—can be processed and turned into new products. Food scraps are biodegradable and best composted, not recycled in the traditional sense. Hazardous waste (batteries, chemicals, medical waste) requires special handling and cannot be put in regular recycling. Recycling is valuable but not a solution for all waste.'
+        }, {
+            id: 39,
+            text: 'A household produces fruit peels and vegetable scraps every day. They are considering different options: A) Throw it in the nearest river, B) Burn it in the backyard, C) Turn it into compost, D) Sell it to a metal junk shop. What is the best way to handle biodegradable waste like fruit peels? Explain why this is the best option and describe what happens to the fruit peels during composting.',
+            options: [
+                'Throw it in the river — it will decompose there',
+                'Burn it in the backyard — it produces ash that fertilizes soil',
+                'Turn it into compost — it decomposes into nutrient-rich soil',
+                'Sell it to a metal junk shop — it can be recycled'
+            ],
+            correct: 2,
+            explanation: 'Composting is the best way to handle fruit peels and vegetable scraps. During composting, microorganisms break down the organic matter through aerobic decomposition, producing heat, water, carbon dioxide, and a dark, crumbly material called humus or compost. This compost is a natural fertilizer that enriches soil, improves water retention, and reduces the need for chemical fertilizers. Throwing waste in rivers pollutes water, burning creates air pollution, and metal junk shops don\'t accept food waste.'
+        }, {
+            id: 40,
+            text: 'In a certain barangay, garbage is not collected regularly. Residents throw their waste in empty lots, drainage canals, and rivers. During heavy rains, the canals become clogged with garbage, causing floods. The stagnant water and garbage attract mosquitoes and rats, leading to diseases. Improper waste disposal can lead to which problems? Describe the chain of events connecting improper disposal to health problems.',
+            options: [
+                'Clean and safe drinking water',
+                'Flooding and health problems',
+                'Increased biodiversity',
+                'Better air quality'
+            ],
+            correct: 1,
+            explanation: 'Improper waste disposal causes flooding and health problems. The chain of events: 1) Garbage is thrown into canals and rivers. 2) Waste clogs drainage systems. 3) When it rains, water cannot flow through the clogged canals. 4) Flooding occurs. 5) Stagnant floodwater becomes breeding grounds for mosquitoes (dengue, malaria) and attracts rats (leptospirosis). 6) People get sick from waterborne and vector-borne diseases. This is why proper waste disposal and management are critical for public health.'
+        }, {
+            id: 41,
+            text: 'In Metro Manila, there are more than 3 million registered vehicles. Many of these vehicles are old and emit dark smoke. Factories in industrial areas also release smoke and chemicals into the air. What is a common cause of air pollution in many Philippine cities? Name two other sources of air pollution.',
+            options: [
+                'Planting more trees — it cleans the air',
+                'Smoke from vehicles and factories — major sources of air pollution',
+                'Composting food scraps — it releases gases',
+                'Using solar panels for electricity — it causes pollution'
+            ],
+            correct: 1,
+            explanation: 'Vehicle emissions and factory smoke are major causes of air pollution in Philippine cities. Other sources include: 1) Burning of garbage (releases toxic chemicals like dioxins), 2) Dust from construction sites and unpaved roads, and 3) Agricultural burning (clearing fields by fire). These sources release particulate matter, carbon monoxide, nitrogen oxides, and other harmful substances that degrade air quality and harm health.'
+        }, {
+            id: 42,
+            text: 'Air pollution contains tiny particles and harmful gases that people breathe in. These substances can damage the lungs and cause difficulty breathing. In cities with high air pollution, many people suffer from asthma and other respiratory diseases. Which of the following is a direct effect of air pollution on human health? How does air pollution affect the respiratory system?',
+            options: [
+                'Fish kills in the ocean — caused by water pollution',
+                'Respiratory diseases — caused by inhaling polluted air',
+                'Red tide in shellfish — caused by algal blooms',
+                'Increased soil fertility — caused by nutrient pollution'
+            ],
+            correct: 1,
+            explanation: 'Air pollution directly affects the respiratory system. When people breathe in polluted air, tiny particles (PM2.5, PM10) and harmful gases (sulfur dioxide, nitrogen oxides, ozone) enter the lungs and airways. This can cause inflammation, worsen asthma, trigger bronchitis, and increase the risk of lung infections. Long-term exposure can lead to chronic respiratory diseases and even lung cancer. Children and the elderly are especially vulnerable.'
+        }, {
+            id: 43,
+            text: 'In some neighborhoods, residents burn their garbage in the backyard instead of having it collected. The smoke contains toxic chemicals that spread through the air. Burning garbage in the backyard contributes most to which type of pollution? What are two harmful substances released when garbage is burned?',
+            options: [
+                'Water pollution — the smoke goes into water',
+                'Air pollution — toxic chemicals are released into the atmosphere',
+                'Thermal pollution — it heats up the air',
+                'Noise pollution — burning is loud'
+            ],
+            correct: 1,
+            explanation: 'Burning garbage releases toxic smoke into the air, causing air pollution. Harmful substances released include: 1) Dioxins and furans—highly toxic chemicals that can cause cancer and reproductive problems. 2) Particulate matter (PM2.5)—tiny particles that can penetrate deep into the lungs and enter the bloodstream, causing respiratory and cardiovascular diseases. 3) Carbon monoxide—a poisonous gas that reduces oxygen delivery in the body. Burning garbage is illegal in the Philippines and poses serious health risks.'
+        }, {
+            id: 44,
+            text: 'Which activity has a harmful effect on the environment? Explain how this activity harms the environment.',
+            options: [
+                'Recycling paper — it conserves resources',
+                'Throwing garbage in rivers — it pollutes water and harms aquatic life',
+                'Planting vegetables — it provides food',
+                'Repairing old shoes — it extends product life'
+            ],
+            correct: 1,
+            explanation: 'Throwing garbage in rivers harms the environment in multiple ways: 1) It pollutes the water with chemicals and physical waste. 2) It harms aquatic life—fish and other organisms can be poisoned or injured by garbage. 3) It clogs waterways, leading to flooding. 4) It makes water unsafe for human use (drinking, washing, fishing). 5) It contributes to the accumulation of plastic and other non-biodegradable waste in the ocean. This is why it is prohibited under Philippine law (RA 9003).'
+        }, {
+            id: 45,
+            text: 'The burning of fossil fuels (coal, oil, and natural gas) releases carbon dioxide and other greenhouse gases into the atmosphere. These gases trap heat from the sun, causing the Earth\'s average temperature to rise. Air pollution is a major contributor to which global environmental phenomenon? Describe the relationship between air pollution and global warming.',
+            options: [
+                'Red tide — caused by water pollution',
+                'Global warming — caused by greenhouse gas emissions',
+                'Soil erosion — caused by deforestation',
+                'Reforestation — caused by planting trees'
+            ],
+            correct: 1,
+            explanation: 'Air pollution, specifically the release of greenhouse gases like carbon dioxide (CO₂) and methane (CH₄), is a major cause of global warming. These gases trap heat in the atmosphere—the greenhouse effect. When fossil fuels are burned for energy, transportation, and industry, CO₂ is released. Higher CO₂ levels mean more heat is trapped, causing average global temperatures to rise. This leads to climate change, including more extreme weather, rising sea levels, and melting ice caps.'
+        }, {
+            id: 46,
+            text: 'A factory along a river releases untreated wastewater into the water. The wastewater contains chemicals that reduce the oxygen in the water. Nearby, residents throw their garbage directly into the same river. What is a common result of throwing industrial waste and garbage into rivers? Explain the chain of events that leads to fish kills.',
+            options: [
+                'Cleaner drinking water — the waste cleans the water',
+                'Fish kills — oxygen levels drop and toxins poison fish',
+                'Growth of more seagrass — nutrients help seagrass grow',
+                'Faster tree growth — the water irrigates trees'
+            ],
+            correct: 1,
+            explanation: 'Fish kills occur when: 1) Industrial waste and garbage are dumped into rivers. 2) Chemicals in the waste consume oxygen in the water (biochemical oxygen demand). 3) Oxygen levels drop too low for fish to survive (hypoxia). 4) Some chemicals are directly toxic to fish. 5) Fish suffocate and die. This is a common problem in polluted rivers and waterways, destroying aquatic ecosystems and harming communities that depend on fishing.'
+        }, {
+            id: 47,
+            text: 'In many communities, people depend on rivers and groundwater for their drinking water. When these water sources become polluted with chemicals, garbage, or sewage, the water becomes unsafe to drink. Water pollution can make which essential resource unsafe for humans? What diseases can be caused by drinking contaminated water?',
+            options: [
+                'Sunlight — it is unaffected by water pollution',
+                'Drinking water — it becomes unsafe when polluted',
+                'Wood — it comes from trees, not water',
+                'Fertilizer — it is used for plants'
+            ],
+            correct: 1,
+            explanation: 'Water pollution makes drinking water unsafe. Contaminated water can carry pathogens (bacteria, viruses, parasites) and toxic chemicals. Diseases caused by drinking contaminated water include: 1) Cholera—severe diarrhea caused by Vibrio cholerae. 2) Typhoid fever—caused by Salmonella typhi. 3) Diarrheal diseases—caused by various pathogens. 4) Hepatitis A—a liver infection. 5) Gastroenteritis—inflammation of the stomach and intestines. This is why clean water is essential for public health.'
+        }, {
+            id: 48,
+            text: 'Which human activity can cause water pollution? What are two types of pollutants that can be found in industrial wastewater?',
+            options: [
+                'Reforestation — planting trees cleans water',
+                'Waste segregation — separating waste prevents pollution',
+                'Industrial waste disposal in water bodies — releases chemicals and heavy metals',
+                'Composting food scraps — creates fertilizer'
+            ],
+            correct: 2,
+            explanation: 'Industrial waste disposal in water bodies causes water pollution. Industrial wastewater often contains: 1) Toxic chemicals—such as solvents, acids, and organic compounds that can poison aquatic life and humans. 2) Heavy metals—like lead, mercury, and chromium, which are toxic and can accumulate in the food chain. 3) Excess nutrients—leading to algal blooms (eutrophication). 4) Heat—thermal pollution that harms temperature-sensitive species. Proper treatment of industrial wastewater is essential to protect water resources.'
+        }, {
+            id: 49,
+            text: 'When pollutants enter a body of water, they can harm the organisms living there. Some pollutants reduce the oxygen in the water, making it difficult for fish and other aquatic animals to breathe. Other pollutants are toxic and can poison aquatic life. What is the effect of contaminated water and garbage on aquatic life? Explain the scientific reason why fish kills occur.',
+            options: [
+                'It makes fish grow much faster — toxins speed up growth',
+                'It can cause mass die-offs known as "fish kills" — due to low oxygen and toxins',
+                'It creates more coral reefs — pollution helps corals grow',
+                'It helps seagrass beds expand — nutrients promote growth'
+            ],
+            correct: 1,
+            explanation: 'Contaminated water causes fish kills. The scientific reasons: 1) Organic pollutants (like sewage and food waste) are broken down by bacteria, which consume oxygen in the water. This reduces dissolved oxygen levels (hypoxia). 2) Fish need oxygen to breathe through their gills. 3) When oxygen levels drop below 2-3 mg/L, fish suffocate and die. 4) Toxic pollutants (like heavy metals, pesticides, and industrial chemicals) can directly poison fish, causing death even at low concentrations. This is why protecting water quality is crucial for aquatic life.'
+        }, {
+            id: 50,
+            text: 'Republic Act No. 9003, also known as the Ecological Solid Waste Management Act of 2000, prohibits the dumping of garbage in rivers, lakes, and other water bodies. Violators can be fined or imprisoned. Which activity is strictly prohibited under RA 9003 because it harms water bodies? Why did the government create a law to prohibit throwing garbage in rivers?',
+            options: [
+                'Swimming in the sea — it is not prohibited',
+                'Throwing garbage in rivers — it pollutes water and causes flooding',
+                'Boat racing — it is regulated but not prohibited',
+                'Fishing with a rod and line — it is allowed'
+            ],
+            correct: 1,
+            explanation: 'RA 9003 prohibits throwing garbage in rivers and other water bodies. The government created this law to: 1) Protect water quality and aquatic ecosystems. 2) Prevent flooding caused by clogged drainage systems and rivers. 3) Protect public health by preventing waterborne diseases. 4) Preserve the natural beauty and resources of water bodies. 5) Promote proper waste management practices. Penalties for violators include fines and imprisonment, showing the importance of this law.'
+        }, {
+            id: 51,
+            text: 'Red tide is a phenomenon that occurs when certain types of algae grow rapidly in coastal waters. These algae produce toxins that can poison shellfish and other marine animals. The algae blooms are often caused by excess nutrients from fertilizers, sewage, and other pollutants entering the water. What is the cause of the phenomenon known as Red Tide? What human activities contribute to its occurrence?',
+            options: [
+                'Smoke from factories and cars — causes air pollution',
+                'Harmful algal blooms — caused by excess nutrients in water',
+                'Cutting down too many trees — causes deforestation',
+                'Excessive use of electricity — causes global warming'
+            ],
+            correct: 1,
+            explanation: 'Red Tide is caused by harmful algal blooms—rapid growth of certain algae species. Human activities that contribute include: 1) Agricultural runoff—fertilizers containing nitrogen and phosphorus wash into rivers and reach the ocean. 2) Sewage discharge—untreated wastewater adds nutrients. 3) Aquaculture waste—fish farms release excess nutrients. These nutrients cause algae to grow out of control. Some algae produce toxins that accumulate in shellfish, making them poisonous to eat. Red Tide is closely monitored by BFAR.'
+        }, {
+            id: 52,
+            text: 'When Red Tide occurs, shellfish such as mussels, clams, and oysters become poisonous because they filter-feed on the toxic algae. People who eat these contaminated shellfish can become seriously ill or even die. How does Red Tide affect the fishing industry and the community? What should communities do when a Red Tide warning is issued?',
+            options: [
+                'It increases the number of fish available — more fish are caught',
+                'It makes shellfish poisonous and unsafe to eat — causing economic losses',
+                'It makes the ocean water clearer — improves visibility',
+                'It helps mangrove swamps grow — nutrients promote growth'
+            ],
+            correct: 1,
+            explanation: 'Red Tide makes shellfish poisonous, causing: 1) Economic losses for fishers and vendors who cannot sell shellfish. 2) Health risks for people who might eat contaminated shellfish (shellfish poisoning can be fatal). 3) Loss of livelihood for coastal communities. When a Red Tide warning is issued, communities should: 1) Stop harvesting and eating shellfish from affected areas. 2) Follow BFAR and LGU advisories. 3) Wait for official confirmation that shellfish are safe again. 4) Avoid buying shellfish from unverified sources during Red Tide events.'
+        }, {
+            id: 53,
+            text: 'Red Tide is monitored by government agencies such as the Bureau of Fisheries and Aquatic Resources (BFAR). When Red Tide is detected, warnings are issued to coastal communities to prevent people from eating contaminated shellfish. Red Tide is a phenomenon that primarily affects: Explain the connection between Red Tide and public health.',
+            options: [
+                'Air quality and visibility — it affects the air',
+                'Shellfish and public health — toxins accumulate in shellfish',
+                'Soil fertility and farming — it affects soil',
+                'Mountain ecosystems — it affects forests'
+            ],
+            correct: 1,
+            explanation: 'Red Tide primarily affects shellfish and public health. The connection: 1) Toxic algae produce toxins (like saxitoxin). 2) Shellfish are filter-feeders—they strain water and accumulate these toxins in their tissues. 3) When people eat contaminated shellfish, they ingest the toxins. 4) This causes paralytic shellfish poisoning (PSP), which can cause numbness, difficulty breathing, paralysis, and even death. 5) There is no antidote for PSP—only supportive care. This is why Red Tide warnings are critical for public safety.'
+        }, {
+            id: 54,
+            text: 'Red Tide is most closely associated with which type of pollution? Explain why Red Tide is classified under this type of pollution.',
+            options: [
+                'Land pollution — it affects soil',
+                'Water pollution — it occurs in coastal waters due to nutrient pollution',
+                'Thermal pollution — it involves heat',
+                'Air pollution — it involves gases'
+            ],
+            correct: 1,
+            explanation: 'Red Tide is associated with water pollution because it occurs in coastal waters when excess nutrients (nitrogen and phosphorus) from agricultural runoff, sewage, and other sources enter the water. These nutrients cause algal blooms. Water pollution includes any contamination of water bodies with harmful substances—chemicals, nutrients, or biological agents. Red Tide is a direct consequence of nutrient pollution in water, making it a water pollution problem.'
+        }, {
+            id: 55,
+            text: 'A community in Zamboanga del Sur receives a Red Tide warning from BFAR. The warning advises against eating shellfish from the local waters. If a community is warned about Red Tide, what should they avoid eating? Why is it dangerous to eat shellfish during a Red Tide event?',
+            options: [
+                'Bananas and mangoes — fruits are not affected',
+                'Shellfish like mussels and clams — they contain toxins',
+                'Chicken and beef — meat is not affected',
+                'Rice and corn — grains are not affected'
+            ],
+            correct: 1,
+            explanation: 'During a Red Tide event, people should avoid eating shellfish such as mussels, clams, oysters, and scallops. It is dangerous because these shellfish filter-feed on the toxic algae, accumulating toxins (like saxitoxin) in their tissues. Eating contaminated shellfish can cause paralytic shellfish poisoning (PSP), with symptoms ranging from tingling and numbness to respiratory paralysis and death. Cooking does not destroy the toxins, so shellfish remain dangerous even when well-cooked.'
+        }, {
+            id: 56,
+            text: 'Farmers sometimes use chemical fertilizers and pesticides on their crops. When it rains, these chemicals can wash into the soil and nearby water bodies. Improper garbage disposal, such as dumping waste on land, also contaminates the soil with harmful substances. What type of pollution is caused by the use of harmful chemicals in farming and improper garbage disposal? Describe two ways that land pollution can affect human health.',
+            options: [
+                'Thermal pollution — involves heat',
+                'Land/Soil pollution — contamination of soil with chemicals and waste',
+                'Air pollution — involves gases',
+                'Noise pollution — involves sound'
+            ],
+            correct: 1,
+            explanation: 'Land pollution is the contamination of soil with harmful substances. Two ways it affects human health: 1) Contaminated soil can pollute groundwater used for drinking, leading to waterborne diseases and chemical poisoning. 2) Crops grown in contaminated soil can absorb heavy metals and toxic chemicals, which enter the food chain and cause long-term health effects (cancer, organ damage, developmental issues). 3) Harmful gases released from decomposing waste in landfills can cause respiratory problems for nearby residents.'
+        }, {
+            id: 57,
+            text: 'Some factories use water for cooling their machines. The water absorbs heat and becomes warm. When this warm water is released back into rivers or lakes, it raises the water temperature. This can harm fish and other aquatic organisms that are sensitive to temperature changes. What is "Thermal Pollution"? Why is thermal pollution harmful to aquatic life?',
+            options: [
+                'The release of toxic chemicals into the air — this is air pollution',
+                'The release of heated water that harms aquatic life',
+                'The disposal of plastic in the soil — this is land pollution',
+                'The sound caused by loud factory machines — this is noise pollution'
+            ],
+            correct: 1,
+            explanation: 'Thermal pollution is the release of heated water (or other heated liquids) into natural water bodies. It harms aquatic life because: 1) Warm water holds less dissolved oxygen than cool water—fish and other aquatic organisms need oxygen to breathe. 2) Temperature changes can be fatal to species that are adapted to specific temperature ranges. 3) It can disrupt reproduction and migration patterns. 4) It can cause algal blooms (as warm water promotes algae growth), further reducing oxygen levels. Thermal pollution is regulated under environmental laws.'
+        }, {
+            id: 58,
+            text: 'Healthy soil is essential for growing crops. When soil becomes polluted with chemicals, heavy metals, or garbage, it loses its fertility. Plants cannot grow well in polluted soil, and the food produced may contain harmful substances. Which of these is a direct effect of land and soil pollution? How does land pollution affect food production?',
+            options: [
+                'Respiratory diseases — caused by air pollution',
+                'Loss of fertile soil — plants cannot grow well',
+                'Stronger typhoons — caused by climate change',
+                'Rising sea levels — caused by global warming'
+            ],
+            correct: 1,
+            explanation: 'Land pollution causes loss of fertile soil. This affects food production by: 1) Reducing the nutrients available for plants, leading to poor crop growth. 2) Introducing toxic substances (heavy metals, pesticides) into the soil that plants absorb, making food unsafe to eat. 3) Destroying the soil structure and beneficial microorganisms that are essential for healthy plant growth. 4) Reducing agricultural yields, threatening food security. Protecting soil quality is critical for sustainable food production.'
+        }, {
+            id: 59,
+            text: 'In a community, garbage is dumped in an open lot near houses. The garbage attracts flies, rats, and other pests. The pests carry diseases that can spread to people. The decomposing garbage also produces foul odors and harmful gases. Improper garbage disposal on land can lead to: Identify three health problems that can result from improper garbage disposal.',
+            options: [
+                'More oxygen in the air for humans — decomposing waste produces oxygen',
+                'Health problems for the community — diseases spread by pests',
+                'Better harvests for farmers — waste fertilizes fields',
+                'The creation of new natural ecosystems — garbage creates habitats'
+            ],
+            correct: 1,
+            explanation: 'Improper garbage disposal causes health problems through: 1) Vector-borne diseases—flies and rats spread diseases like dengue (from mosquitoes breeding in stagnant water), leptospirosis (from rat urine), and food poisoning (from flies contaminating food). 2) Respiratory diseases—from inhaling toxic gases released by decomposing waste. 3) Gastrointestinal diseases—from contaminated water and food. 4) Skin infections—from contact with contaminated waste or water. Proper waste management is essential for community health.'
+        }, {
+            id: 60,
+            text: 'Which change in matter has a harmful effect on the environment? Explain how broken glass can harm the environment and living things.',
+            options: [
+                'Recycling glass — it conserves resources',
+                'Breaking empty bottles of liquor on the ground — creates sharp litter',
+                'Thermal energy used for cooking — heat is used safely',
+                'Composting — it creates fertilizer'
+            ],
+            correct: 1,
+            explanation: 'Breaking empty bottles on the ground is harmful because: 1) Broken glass creates sharp, dangerous litter that can injure people, pets, and wildlife. 2) Animals can cut their paws, mouths, and internal organs if they ingest glass pieces. 3) Glass shards do not decompose and persist in the environment, contaminating soil and posing a long-term hazard. 4) It creates an eyesore and reduces the aesthetic and recreational value of the area. Broken glass should be safely disposed of in designated containers and recycled when possible.'
+        }, {
+            id: 61,
+            text: 'Which law is also known as the "Ecological Solid Waste Management Act of 2000"? What are three key provisions of RA 9003?',
+            options: [
+                'RA 8749 — Clean Air Act',
+                'RA 9275 — Clean Water Act',
+                'RA 9003 — Ecological Solid Waste Management Act of 2000',
+                'RA 9512 — Environmental Education Act'
+            ],
+            correct: 2,
+            explanation: 'RA 9003 is the Ecological Solid Waste Management Act of 2000. Key provisions include: 1) Mandatory segregation of waste at the source (households, establishments). 2) Establishment of Materials Recovery Facilities (MRFs) where recyclable materials are sorted and processed. 3) Prohibition of open dumpsites and promotion of sanitary landfills. 4) Establishment of a National Solid Waste Management Commission to oversee implementation. 5) Penalties for violations, including fines and imprisonment for illegal dumping. This law is a cornerstone of waste management in the Philippines.'
+        }, {
+            id: 62,
+            text: 'A resident notices that a nearby factory is releasing thick black smoke into the air every day. The smoke has a strong chemical smell and makes it difficult for people in the area to breathe. If you want to report this factory, which law are they violating? What specific standard is the factory likely violating?',
+            options: [
+                'Philippine Clean Air Act of 1999 (RA 8749) — regulates air emissions',
+                'Philippine Clean Water Act of 2004 (RA 9275) — regulates water emissions',
+                'RA 6969 — regulates toxic substances',
+                'PD 825 — regulates garbage disposal'
+            ],
+            correct: 0,
+            explanation: 'The factory is violating the Philippine Clean Air Act of 1999 (RA 8749). This law sets air quality standards and regulates emissions from stationary sources (factories, power plants) and mobile sources (vehicles). The factory is likely violating: 1) Emission standards—the smoke contains pollutants above legal limits. 2) Ambient air quality standards—the smoke is causing air quality to exceed safe levels. 3) Reporting and monitoring requirements—factories must report emissions and allow monitoring. Violators face fines, closure, and imprisonment.'
+        }, {
+            id: 63,
+            text: 'Which law was created to protect our rivers and lakes from pollution? What are two types of water pollution that RA 9275 aims to prevent?',
+            options: [
+                'RA 8749 — Clean Air Act',
+                'RA 9275 (Philippine Clean Water Act of 2004) — protects water bodies',
+                'RA 9512 — Environmental Education Act',
+                'RA 9003 — Solid Waste Management Act'
+            ],
+            correct: 1,
+            explanation: 'RA 9275 is the Philippine Clean Water Act of 2004. It aims to prevent two main types of water pollution: 1) Chemical pollution—from industrial discharges, agricultural runoff (pesticides, fertilizers), and household chemicals. 2) Biological pollution—from untreated sewage, animal waste, and pathogens (bacteria, viruses, parasites). 3) Physical pollution—from solid waste (garbage) and siltation. The law requires wastewater treatment, sets water quality standards, and imposes penalties for violations to protect water resources.'
+        }, {
+            id: 64,
+            text: 'Which act promotes environmental education and awareness in schools and communities? Why is environmental education important for young people?',
+            options: [
+                'National Environmental Awareness and Education Act of 2008 (RA 9512)',
+                'PD 825 — penalties for improper disposal',
+                'RA 6969 — toxic substances control',
+                'RA 8749 — Clean Air Act'
+            ],
+            correct: 0,
+            explanation: 'RA 9512 is the National Environmental Awareness and Education Act of 2008. It promotes environmental education in schools and communities. Environmental education is important for young people because: 1) It builds awareness of environmental issues (pollution, climate change, biodiversity loss). 2) It encourages responsible behavior (reduce, reuse, recycle, refuse, repair). 3) It develops skills for solving environmental problems. 4) It prepares students to be environmentally responsible citizens. 5) It fosters a sense of stewardship for the environment, which is essential for long-term sustainability.'
+        }, {
+            id: 65,
+            text: 'Which law controls toxic substances and hazardous nuclear waste? Give two examples of hazardous waste that would be regulated under this law.',
+            options: [
+                'RA 9003 — Solid Waste Management Act',
+                'RA 6969 — Toxic Substances and Hazardous and Nuclear Waste Control Act',
+                'RA 9275 — Clean Water Act',
+                'RA 8749 — Clean Air Act'
+            ],
+            correct: 1,
+            explanation: 'RA 6969 is the Toxic Substances and Hazardous and Nuclear Waste Control Act. It regulates the importation, manufacture, processing, distribution, use, and disposal of toxic substances and hazardous waste. Examples of hazardous waste regulated: 1) Chemical waste—pesticides, solvents, acids, and industrial chemicals. 2) Heavy metal waste—lead, mercury, cadmium, and chromium waste. 3) Electronic waste (e-waste)—computers, batteries, and electronics containing toxic materials. 4) Medical waste—sharps, infectious waste, and pharmaceutical waste. 5) Radioactive waste—from nuclear applications and certain industrial processes.'
+        }, {
+            id: 66,
+            text: 'Presidential Decree No. 825 imposes penalties, including fines and imprisonment, for improper disposal of garbage in public places, streets, and waterways. What does PD 825 provide for? Why is it important to have penalties for improper garbage disposal?',
+            options: [
+                'Protection of the Philippine Eagle — a wildlife protection law',
+                'Penalties for the improper disposal of garbage — deters illegal dumping',
+                'Maintenance of air quality standards — a clean air law',
+                'Building of dams for electricity — an infrastructure law'
+            ],
+            correct: 1,
+            explanation: 'PD 825 provides penalties for improper garbage disposal, including fines and imprisonment. It is important to have penalties because: 1) Deterrence—penalties discourage illegal dumping, reducing pollution and litter. 2) Enforcement—penalties give authorities a tool to enforce waste management laws. 3) Accountability—penalties hold individuals and businesses responsible for their waste. 4) Public health—preventing illegal dumping protects communities from diseases and environmental hazards. 5) Environmental protection—reducing improper disposal protects ecosystems and natural resources.'
+        }, {
+            id: 67,
+            text: 'Republic Act No. 9003 designates a specific government agency as the primary implementing agency for the Ecological Solid Waste Management Program. This agency is responsible for setting policies, providing technical assistance, and monitoring compliance. Under RA 9003, which agency is primarily responsible for implementing the waste management program? What are two responsibilities of this agency under RA 9003?',
+            options: [
+                'DSWD — social welfare and development',
+                'DENR — Department of Environment and Natural Resources',
+                'PAGASA — weather monitoring',
+                'TESDA — technical education and skills development'
+            ],
+            correct: 1,
+            explanation: 'The DENR (Department of Environment and Natural Resources) is the primary implementing agency for RA 9003. Two key responsibilities: 1) Policy and planning—developing national policies, plans, and standards for solid waste management. 2) Technical assistance and monitoring—providing guidance to LGUs, monitoring compliance, and enforcing regulations. 3) Coordination—working with other agencies, LGUs, and stakeholders to implement the program. 4) Reporting—preparing reports on the implementation of RA 9003. The DENR plays a central role in environmental protection in the Philippines.'
+        }, {
+            id: 68,
+            text: 'Anong batas ang namamahala sa kalidad ng hangin sa Pilipinas? Ano ang dalawang pangunahing probisyon ng Clean Air Act?',
+            options: [
+                'RA 9003 — Solid Waste Management Act',
+                'RA 9275 — Clean Water Act',
+                'RA 8749 (Philippine Clean Air Act of 1999) — regulates air quality',
+                'RA 9512 — Environmental Education Act'
+            ],
+            correct: 2,
+            explanation: 'Ang RA 8749 o Philippine Clean Air Act of 1999 ang namamahala sa kalidad ng hangin sa Pilipinas. Dalawang pangunahing probisyon nito ay: 1) Pagtatakda ng mga pamantayan sa kalidad ng hangin (air quality standards) para protektahan ang kalusugan ng publiko. 2) Regulasyon ng mga emisyon mula sa mga sasakyan at pabrika (vehicle and factory emissions). 3) Pagbabawal sa pagsusunog ng basura (ban on burning waste). 4) Pagtatag ng Air Quality Management System at pag-monitor ng polusyon. Ang batas na ito ay mahalaga para sa kalusugan at kapaligiran.'
+        }, {
+            id: 69,
+            text: 'A factory is releasing wastewater directly into a river. The wastewater contains chemicals that are killing fish and making the water unsafe for the community that uses the river for drinking and washing. Which law makes it illegal to throw or release waste in rivers? Multiple laws may apply. Name two laws that the factory could be violating.',
+            options: [
+                'RA 8749 (Clean Air Act) — regulates air, not water',
+                'RA 9003 (Ecological Solid Waste Management Act) — prohibits dumping in water bodies',
+                'RA 9512 (Environmental Education Act) — promotes education',
+                'RA 6969 (Toxic Substances Control Act) — regulates toxic chemicals'
+            ],
+            correct: 1,
+            explanation: 'The factory could be violating: 1) RA 9003—the Ecological Solid Waste Management Act prohibits dumping waste in rivers and other water bodies. 2) RA 9275—the Philippine Clean Water Act prohibits the discharge of pollutants into water bodies. 3) RA 6969—the Toxic Substances and Hazardous and Nuclear Waste Control Act applies if the wastewater contains toxic substances. 4) RA 8749—the Clean Air Act could apply if air emissions are also a problem. The factory could face multiple charges depending on the nature of the pollution.'
+        }, {
+            id: 70,
+            text: 'What is the full title of RA 9003? What year was RA 9003 enacted?',
+            options: [
+                'Philippine Clean Air Act — RA 8749',
+                'National Environmental Awareness and Education Act — RA 9512',
+                'Ecological Solid Waste Management Act of 2000 — RA 9003',
+                'Toxic Substances Control Act — RA 6969'
+            ],
+            correct: 2,
+            explanation: 'RA 9003 is the Ecological Solid Waste Management Act of 2000. It was enacted in the year 2000. The law provides for a comprehensive ecological solid waste management program in the Philippines, including waste segregation, recycling, composting, and the closure of open dumpsites. It is one of the most important environmental laws in the country and is the foundation for waste management programs in schools, barangays, and cities.'
+        }, {
+            id: 71,
+            text: 'Which government agency is the main protector of the environment and natural resources in the Philippines? What are three specific responsibilities of the DENR?',
+            options: [
+                'DepEd — education and curriculum',
+                'DENR — Department of Environment and Natural Resources',
+                'DOST — science and technology',
+                'PAGASA — weather monitoring'
+            ],
+            correct: 1,
+            explanation: 'The DENR (Department of Environment and Natural Resources) is the main environmental agency in the Philippines. Three responsibilities: 1) Forest protection—managing and protecting forests, implementing reforestation programs, and preventing illegal logging. 2) Water resource management—protecting rivers, lakes, and coastal resources from pollution and overexploitation. 3) Waste management—implementing RA 9003, monitoring compliance, and providing technical assistance to LGUs. 4) Biodiversity conservation—protecting wildlife and natural habitats. 5) Air and water quality monitoring—enforcing Clean Air and Clean Water Acts.'
+        }, {
+            id: 72,
+            text: 'The Department of Education (DepEd) is responsible for developing the school curriculum in the Philippines. This includes integrating environmental topics into subjects like Science, Health, and Araling Panlipunan. Which agency is responsible for integrating environmental topics into the school curriculum? Give two examples of how environmental topics can be integrated into the school curriculum.',
+            options: [
+                'DOST — conducts research',
+                'DepEd — develops the curriculum and integrates environmental education',
+                'TESDA — provides skills training',
+                'DENR — implements environmental programs'
+            ],
+            correct: 1,
+            explanation: 'DepEd (Department of Education) integrates environmental topics into the school curriculum. Two examples: 1) Science—learning about ecosystems, food chains, pollution, climate change, and the 5Rs (Reduce, Reuse, Recycle, Repair, Refuse). 2) Health—learning about the health impacts of pollution and how to stay safe during environmental hazards. 3) Araling Panlipunan—learning about environmental laws and community-based environmental programs. 4) Values Education—learning about environmental stewardship and responsible citizenship. 5) YES-O activities—hands-on learning through tree planting, clean-ups, and waste segregation.'
+        }, {
+            id: 73,
+            text: 'A strong typhoon is approaching the Philippines. The government needs to warn communities about the typhoon\'s path, strength, and expected rainfall so that people can prepare and evacuate if necessary. If there is a typhoon, which agency is responsible for monitoring the weather and providing warnings? Why is it important for PAGASA to provide early warnings about typhoons?',
+            options: [
+                'PAGASA — Philippine Atmospheric, Geophysical and Astronomical Services Administration',
+                'DOST — Department of Science and Technology',
+                'DSWD — Department of Social Welfare and Development',
+                'DENR — Department of Environment and Natural Resources'
+            ],
+            correct: 0,
+            explanation: 'PAGASA is responsible for weather monitoring and typhoon warnings. Early warnings are important because: 1) Save lives—people can evacuate before the typhoon hits. 2) Protect property—people can secure their homes and belongings. 3) Prepare for impacts—communities can prepare for flooding, landslides, and storm surges. 4) Coordinate response—government agencies can mobilize resources and emergency services. 5) Reduce economic losses—farmers and businesses can protect crops and assets. PAGASA\'s warnings are critical for disaster preparedness in the Philippines, which experiences an average of 20 typhoons per year.'
+        }, {
+            id: 74,
+            text: 'TESDA provides technical education and skills development training to Filipinos. This includes training for jobs related to environmental protection, such as waste management, renewable energy installation, and environmental monitoring. Which agency provides skills training for environmental jobs and technical education? Give two examples of environmental jobs that require TESDA training.',
+            options: [
+                'DepEd — provides basic education',
+                'TESDA — Technical Education and Skills Development Authority',
+                'DOST — conducts research',
+                'DSWD — provides social welfare services'
+            ],
+            correct: 1,
+            explanation: 'TESDA (Technical Education and Skills Development Authority) provides technical and vocational training, including skills for environmental jobs. Two examples: 1) Waste Management Technician—trained in proper waste segregation, recycling, and composting techniques. 2) Solar Panel Installer—trained in installing and maintaining renewable energy systems. 3) Environmental Monitor—trained in collecting and analyzing environmental data (water quality, air quality). 4) Eco-tourism Guide—trained in sustainable tourism practices and environmental conservation. 5) Organic Farmer—trained in sustainable agriculture without chemical inputs. TESDA helps build a skilled workforce for the green economy.'
+        }, {
+            id: 75,
+            text: 'After a strong typhoon, many families lose their homes and belongings. The government provides emergency assistance, including food, water, shelter, and cash aid, to help affected families recover. Which agency assists communities that are affected by environmental disasters like floods and typhoons? What types of assistance does DSWD provide during disasters?',
+            options: [
+                'DOST — science and technology',
+                'PAGASA — weather monitoring',
+                'DSWD — Department of Social Welfare and Development',
+                'TESDA — skills training'
+            ],
+            correct: 2,
+            explanation: 'DSWD (Department of Social Welfare and Development) assists communities affected by disasters. Assistance provided includes: 1) Food assistance—packaged food and ready-to-eat meals for affected families. 2) Water—clean drinking water for communities. 3) Shelter—temporary shelters and materials for rebuilding homes. 4) Cash aid—financial assistance for affected families to meet immediate needs. 5) Psychological support—counseling for trauma and stress. 6) Reintegration support—helping families return to their communities and rebuild their lives. DSWD is a key agency in the disaster response framework.'
+        }, {
+            id: 76,
+            text: 'The DOST supports scientific research and the development of new technologies. This includes research on climate change adaptation, disaster risk reduction, renewable energy, and environmental protection technologies. Which agency supports environmental research and the development of new technology? Give one example of environmental research that DOST might support.',
+            options: [
+                'DENR — implements environmental programs',
+                'DOST — Department of Science and Technology',
+                'DepEd — education',
+                'PAGASA — weather monitoring'
+            ],
+            correct: 1,
+            explanation: 'DOST (Department of Science and Technology) supports environmental research and technology development. Examples of research DOST might support: 1) Climate change adaptation—studying how communities can adapt to changing weather patterns. 2) Disaster risk reduction—developing early warning systems and flood mapping technologies. 3) Renewable energy—researching solar, wind, and other clean energy technologies. 4) Waste management—developing technologies for recycling, composting, and waste-to-energy. 5) Biodiversity conservation—researching the conservation of endangered species and habitats. DOST plays a key role in applying science to solve environmental problems.'
+        }, {
+            id: 77,
+            text: 'Under RA 9003, a specific agency is designated as the lead implementing agency. This agency coordinates with local government units, provides technical assistance, and monitors compliance with the law. Which agency is mentioned as being responsible for implementing RA 9003? What is the role of local government units (LGUs) in implementing RA 9003?',
+            options: [
+                'PAGASA — weather agency',
+                'DENR — Department of Environment and Natural Resources',
+                'DSWD — social welfare',
+                'TESDA — skills training'
+            ],
+            correct: 1,
+            explanation: 'The DENR is the lead implementing agency for RA 9003. The role of LGUs (Local Government Units) includes: 1) Planning—developing local solid waste management plans that align with national policies. 2) Implementation—establishing MRFs (Materials Recovery Facilities), implementing waste segregation, and organizing waste collection. 3) Enforcement—enforcing waste management regulations and imposing penalties for violations. 4) Education—conducting public awareness and education campaigns on proper waste management. 5) Reporting—submitting reports to the DENR on the implementation of the law. LGUs are the frontline implementers of RA 9003.'
+        }, {
+            id: 78,
+            text: 'The Department of Education (DepEd) has mandated the creation of environmental organizations in all public schools. These organizations allow students to participate in environmental activities such as tree planting, clean-up drives, and waste segregation programs. If a student wants to join an environmental organization in school mandated by DepEd, they join: What are three activities that a YES-O member might participate in?',
+            options: [
+                'DOST — Department of Science and Technology',
+                'YES-O — Youth for Environment in Schools Organization',
+                'PAGASA — weather agency',
+                'DENR — environmental agency'
+            ],
+            correct: 1,
+            explanation: 'YES-O (Youth for Environment in Schools Organization) is the school-based environmental organization mandated by DepEd. Three activities: 1) Tree planting—planting trees in and around the school and community. 2) Clean-up drives—collecting garbage in schools, barangays, and waterways. 3) Waste segregation—implementing and promoting proper waste segregation in school. 4) Environmental campaigns—conducting awareness campaigns on environmental issues. 5) Composting—setting up and maintaining compost bins for organic waste. YES-O develops environmental leadership among students.'
+        }, {
+            id: 79,
+            text: 'The acronym DENR stands for: What is one major environmental program implemented by the DENR?',
+            options: [
+                'Department of Energy and Natural Resources — incorrect',
+                'Department of Environment and Natural Resources — correct',
+                'Division of Environmental and Nature Rules — incorrect',
+                'Department of Education and Natural Resources — incorrect'
+            ],
+            correct: 1,
+            explanation: 'DENR stands for Department of Environment and Natural Resources. One major program implemented by the DENR is the National Greening Program (NGP), which aims to plant millions of trees across the Philippines to restore forests, prevent soil erosion, mitigate climate change, and enhance biodiversity. Other programs include the implementation of RA 9003 (solid waste management), RA 9275 (clean water), and RA 8749 (clean air), as well as the management of protected areas and wildlife conservation.'
+        }, {
+            id: 80,
+            text: 'The Philippines experiences an average of 20 typhoons per year. Climate change is expected to increase the intensity of these typhoons. Monitoring weather patterns and climate change is essential for disaster preparedness. Which agency is responsible for monitoring climate change and weather patterns? How does PAGASA\'s work help communities prepare for climate change?',
+            options: [
+                'TESDA — skills training',
+                'DSWD — social welfare',
+                'PAGASA — Philippine Atmospheric, Geophysical and Astronomical Services Administration',
+                'DepEd — education'
+            ],
+            correct: 2,
+            explanation: 'PAGASA is responsible for monitoring weather patterns and climate change. Its work helps communities by: 1) Providing early warnings—warnings about typhoons, floods, and other weather hazards allow people to prepare and evacuate. 2) Providing climate data—data on temperature, rainfall, and sea level changes helps communities and policymakers plan for climate change impacts. 3) Supporting adaptation—climate projections help farmers plan planting seasons, and help cities plan for rising sea levels. 4) Informing disaster risk reduction—data helps LGUs identify vulnerable areas and develop disaster plans. PAGASA\'s work is essential for building resilience to climate change.'
+        }, {
+            id: 81,
+            text: 'Scientists have observed that the average temperature of the Earth\'s surface has increased by about 1.1°C since the late 1800s. This increase is mainly caused by human activities that release greenhouse gases into the atmosphere. What is the term for the increase in average global temperatures? What is the difference between global warming and climate change?',
+            options: [
+                'Climate Change — long-term changes in weather patterns',
+                'Global Warming — the increase in Earth\'s average temperature',
+                'El Niño — warming of Pacific Ocean waters',
+                'La Niña — cooling of Pacific Ocean waters'
+            ],
+            correct: 1,
+            explanation: 'Global warming is the increase in Earth\'s average surface temperature, primarily caused by the release of greenhouse gases (CO₂, CH₄) from burning fossil fuels, deforestation, and industrial processes. Climate change is a broader term that includes global warming AND other long-term changes in weather patterns—changes in rainfall, more extreme weather events, rising sea levels, and shifts in ecosystems. Global warming is one part of climate change. The terms are related but not interchangeable—global warming drives many aspects of climate change.'
+        }, {
+            id: 82,
+            text: 'Climate change refers to long-term changes in weather patterns, including changes in temperature, rainfall, and the frequency of extreme weather events. These changes are happening all over the world and are affecting ecosystems, agriculture, and human communities. What do you call the long-term changes in weather patterns, which include the warming of the globe? Give two examples of how climate change is affecting the Philippines.',
+            options: [
+                'Pollution — contamination of the environment',
+                'Climate Change — long-term changes in weather patterns',
+                'Segregation — separating waste',
+                'Habitat — the natural home of an organism'
+            ],
+            correct: 1,
+            explanation: 'Climate change refers to long-term changes in weather patterns. In the Philippines, climate change is causing: 1) More intense typhoons—typhoons are becoming stronger and more destructive, with heavier rainfall and stronger winds. 2) Rising sea levels—coastal communities are experiencing flooding and saltwater intrusion into freshwater sources. 3) Changes in rainfall patterns—some areas are experiencing droughts (El Niño) while others are experiencing floods (La Niña). 4) Damage to agriculture—crop yields are affected by unpredictable weather, affecting food security. 5) Loss of biodiversity—coral bleaching and forest degradation due to changing conditions.'
+        }, {
+            id: 83,
+            text: 'Which activity is listed as a cause of climate change? Explain the connection between electricity use and climate change.',
+            options: [
+                'Planting trees — absorbs carbon dioxide',
+                'Excessive use of electricity — burns fossil fuels for power generation',
+                'Recycling plastic — reduces waste',
+                'Composting fruit peels — reduces methane emissions'
+            ],
+            correct: 1,
+            explanation: 'Excessive use of electricity contributes to climate change because most electricity in the Philippines is generated by burning fossil fuels (coal, oil, natural gas). When fossil fuels are burned, they release carbon dioxide (CO₂) and other greenhouse gases into the atmosphere. These gases trap heat, causing global warming and climate change. Reducing electricity use—by turning off lights, using energy-efficient appliances, and switching to renewable energy—helps reduce greenhouse gas emissions and slow climate change.'
+        }, {
+            id: 84,
+            text: 'As global temperatures rise, ice sheets in Greenland and Antarctica are melting. The water from melting ice flows into the oceans, causing sea levels to rise. Rising sea levels threaten coastal communities around the world. What is a predicted effect on sea levels as a result of global warming? Why is rising sea levels a problem for coastal communities in the Philippines?',
+            options: [
+                'They will go down — less ice means lower sea levels',
+                'They will stay exactly the same — ice melting is balanced by new ice',
+                'They will rise — melting ice adds water to the oceans',
+                'They will turn entirely into ice — global cooling'
+            ],
+            correct: 2,
+            explanation: 'Sea levels will rise as a result of global warming. This is a major problem for the Philippines because: 1) Many coastal communities will experience flooding during high tides and storm surges. 2) Low-lying areas may be permanently submerged, forcing relocation. 3) Saltwater intrusion will contaminate freshwater sources (rivers, groundwater) used for drinking and irrigation. 4) Coastal agriculture will be affected by saltwater intrusion into farmlands. 5) Coastal infrastructure (roads, schools, hospitals) will be damaged by flooding. 6) Loss of mangroves and other coastal ecosystems that protect shorelines. Rising sea levels threaten the homes and livelihoods of millions of Filipinos who live in coastal areas.'
+        }, {
+            id: 85,
+            text: 'Fossil fuels such as coal, oil, and natural gas are burned to generate electricity, power vehicles, and run factories. When these fuels are burned, they release carbon dioxide and other greenhouse gases into the atmosphere. Which of the following is a result of the burning of fossil fuels? Name three sources of fossil fuel burning in daily life.',
+            options: [
+                'More biodiversity — it creates new habitats',
+                'Climate Change — greenhouse gases trap heat',
+                'Less pollution — burning cleans the air',
+                'Cleaner air — it filters pollutants'
+            ],
+            correct: 1,
+            explanation: 'Burning fossil fuels releases greenhouse gases that cause climate change. Three sources in daily life: 1) Electricity generation—most power plants burn coal or natural gas to generate electricity. 2) Transportation—cars, jeepneys, buses, and trucks burn gasoline or diesel. 3) Cooking—LPG (liquefied petroleum gas) is a fossil fuel used for cooking. 4) Factories and industry—burning fossil fuels for heat and power in manufacturing processes. 5) Air conditioning and refrigeration—electricity for cooling often comes from fossil fuel power plants. Reducing fossil fuel use is essential for addressing climate change.'
+        }, {
+            id: 86,
+            text: 'El Niño is a climate phenomenon characterized by unusually warm ocean temperatures in the Pacific Ocean. This warming affects weather patterns around the world. In the Philippines, El Niño typically causes below-normal rainfall, leading to droughts and dry spells. Which phenomenon is characterized by unusually warm ocean temperatures causing droughts and dry spells? How does El Niño affect farmers in the Philippines?',
+            options: [
+                'La Niña — causes heavy rainfall and flooding',
+                'El Niño — causes drought and dry spells',
+                'Global Warming — increases average temperatures',
+                'Thermal Pollution — releases heated water into rivers'
+            ],
+            correct: 1,
+            explanation: 'El Niño causes droughts and dry spells in the Philippines. It affects farmers by: 1) Lack of rainfall—crops do not get enough water to grow. 2) Crop failure—rice, corn, and other crops may fail due to drought, leading to food shortages. 3) Water scarcity—rivers and reservoirs dry up, making irrigation difficult. 4) Loss of livelihood—farmers lose income when crops fail. 5) Food price increases—shortages of agricultural products drive up prices. 6) Animal health—livestock suffer from lack of water and feed. Farmers need to adapt by using drought-resistant crops and improving water management during El Niño events.'
+        }, {
+            id: 87,
+            text: 'La Niña is the opposite of El Niño. It is characterized by unusually cool ocean temperatures in the Pacific Ocean. In the Philippines, La Niña typically causes above-normal rainfall, leading to floods and landslides in some areas. What is the main effect of the phenomenon known as La Niña? How does La Niña affect communities differently than El Niño?',
+            options: [
+                'Drought and dry spells — caused by El Niño',
+                'Heavy rainfall and flooding — caused by La Niña',
+                'Volcanic eruptions — not related to ocean temperatures',
+                'Forest fires — caused by dry conditions'
+            ],
+            correct: 1,
+            explanation: 'La Niña causes heavy rainfall and flooding in the Philippines. It affects communities differently than El Niño: 1) El Niño = drought (too little water) — crops fail, water shortages, food scarcity. 2) La Niña = flooding (too much water) — floods damage crops, destroy homes, cause landslides, and spread waterborne diseases. Both phenomena cause significant damage, but in different ways. Communities need to prepare for both extremes—water conservation during El Niño and flood prevention during La Niña. Understanding these phenomena helps communities build resilience.'
+        }, {
+            id: 88,
+            text: 'Farmers in Zamboanga del Sur rely on rainfall to water their crops. During an El Niño event, the region experiences less rainfall than normal, which can cause crops to fail and lead to food shortages. During an El Niño event, what should farmers in Zamboanga del Sur prepare for? What are two ways farmers can prepare for an El Niño event?',
+            options: [
+                'Too much water and floods — caused by La Niña',
+                'Lack of water or drought — caused by El Niño',
+                'Snowfall — not possible in the Philippines',
+                'Red tide in the rice fields — occurs in coastal waters'
+            ],
+            correct: 1,
+            explanation: 'Farmers should prepare for drought (lack of water) during El Niño. Two ways to prepare: 1) Water conservation—use efficient irrigation systems (drip irrigation, rainwater harvesting), store water in reservoirs, and reduce water waste. 2) Drought-resistant crops—plant crops that need less water, such as cassava, sweet potato, and certain varieties of rice and corn. 3) Diversification—plant a variety of crops to reduce risk. 4) Soil conservation—use mulch and cover crops to keep soil moist. 5) Early warning—monitor PAGASA forecasts and adjust planting schedules accordingly. Preparing for El Niño reduces crop failure and protects farmers\' livelihoods.'
+        }, {
+            id: 89,
+            text: 'Both El Niño and La Niña are natural climate phenomena that occur in the Pacific Ocean. El Niño brings warmer ocean temperatures, while La Niña brings cooler ocean temperatures. Both phenomena affect weather patterns around the world. Which phenomenon causes unusually cool ocean temperatures? Compare the effects of El Niño and La Niña on the Philippines.',
+            options: [
+                'El Niño — causes warm ocean temperatures',
+                'Global Warming — increases global temperatures',
+                'La Niña — causes cool ocean temperatures',
+                'Air Pollution — affects the atmosphere'
+            ],
+            correct: 2,
+            explanation: 'La Niña causes cool ocean temperatures. Comparing effects in the Philippines: 1) El Niño—warmer Pacific waters → less rainfall → droughts, dry spells, water shortages, crop failures, and forest fires. 2) La Niña—cooler Pacific waters → more rainfall → floods, landslides, crop damage, and waterborne diseases. Both phenomena are extreme weather patterns that cause significant impacts. Understanding the difference helps communities prepare—El Niño requires water conservation, La Niña requires flood preparedness. Both require monitoring and adaptation to protect people and property.'
+        }, {
+            id: 90,
+            text: 'El Niño and La Niña are examples of extreme weather patterns that can cause significant damage to communities. They can lead to droughts, floods, crop failures, and food shortages. Understanding these phenomena helps communities prepare and reduce their impact. Both El Niño and La Niña are examples of: Why is it important for communities to understand El Niño and La Niña?',
+            options: [
+                'Natural ecosystems — they are parts of ecosystems',
+                'Extreme weather patterns — they affect rainfall and temperature',
+                '5R practices — they are related to waste management',
+                'Government agencies — they are managed by PAGASA'
+            ],
+            correct: 1,
+            explanation: 'El Niño and La Niña are extreme weather patterns. It is important for communities to understand them because: 1) Preparation—knowing the expected impacts helps communities prepare (water conservation for El Niño, flood prevention for La Niña). 2) Risk reduction—understanding when these events are likely to occur helps reduce damage and loss of life. 3) Agriculture—farmers can plan planting seasons and choose appropriate crops. 4) Water management—communities can manage water resources more effectively. 5) Disaster response—governments can mobilize resources in advance. 6) Long-term planning—understanding patterns helps with climate change adaptation planning. Knowledge of El Niño and La Niña builds community resilience.'
+        }, {
+            id: 91,
+            text: 'Which of the following is considered a natural hazard? What is the difference between a natural hazard and a human-induced hazard?',
+            options: [
+                'Deforestation — caused by humans',
+                'Mining — caused by human activity',
+                'Earthquake — caused by natural geological processes',
+                'Improper waste disposal — caused by humans'
+            ],
+            correct: 2,
+            explanation: 'An earthquake is a natural hazard—it is caused by natural geological processes (movement of tectonic plates). The difference: 1) Natural hazard—events caused by natural processes such as earthquakes, typhoons, volcanic eruptions, tsunamis, and landslides. 2) Human-induced hazard—events caused by human activities such as deforestation, mining, pollution, industrial accidents, and improper waste disposal. While natural hazards cannot be prevented, their impacts can be reduced through preparedness and mitigation. Human-induced hazards can be prevented through better practices, regulations, and responsible behavior.'
+        }, {
+            id: 92,
+            text: 'Which of the following is a human-induced hazard caused by people? Describe two environmental problems caused by mining.',
+            options: [
+                'Typhoon — natural weather phenomenon',
+                'Mining — human activity to extract resources',
+                'Tsunami — caused by underwater earthquakes',
+                'Earthquake — natural geological process'
+            ],
+            correct: 1,
+            explanation: 'Mining is a human-induced hazard. Two environmental problems caused by mining: 1) Habitat destruction—mining clears large areas of forest and other natural habitats, displacing wildlife and reducing biodiversity. 2) Water pollution—mining can release toxic chemicals (like cyanide and heavy metals) into rivers and groundwater, contaminating water sources and harming aquatic life. 3) Soil erosion—removal of vegetation and topsoil leads to erosion and sedimentation of waterways. 4) Air pollution—dust and emissions from mining operations affect air quality. 5) Land subsidence—mining can cause land to sink and become unstable. Mining is regulated under Philippine law to minimize these impacts.'
+        }, {
+            id: 93,
+            text: 'Which activity helps prevent disasters like flooding and soil erosion? Explain how reforestation helps prevent flooding and soil erosion.',
+            options: [
+                'Cutting down trees in the mountains — increases erosion',
+                'Throwing garbage in rivers — clogs waterways',
+                'Reforestation (planting more trees) — reduces erosion and flooding',
+                'Mining in forests — destroys habitats'
+            ],
+            correct: 2,
+            explanation: 'Reforestation (planting more trees) helps prevent flooding and soil erosion. How: 1) Tree roots hold the soil together, preventing soil from being washed away by rain (soil erosion). 2) Trees absorb water through their roots, reducing the amount of surface runoff that causes flooding. 3) The forest canopy (leaves and branches) slows rainfall, allowing more water to soak into the ground. 4) Forests act as natural sponges, absorbing and slowly releasing water into rivers and groundwater. 5) Forests trap sediment and debris, preventing them from entering rivers and causing blockages. Reforestation is one of the most effective ways to reduce disaster risk.'
+        }, {
+            id: 94,
+            text: 'In many schools, students participate in earthquake drills. They practice "Drop, Cover, and Hold On" to protect themselves during an earthquake. The government also enforces building codes to ensure that buildings can withstand earthquakes. Participating in earthquake drills and following building codes are examples of: Why is disaster preparedness important for communities?',
+            options: [
+                'Disaster preparedness — planning and practicing for emergencies',
+                'Global warming — increasing temperatures',
+                'Biodiversity threat — harming species',
+                'Waste management — handling garbage'
+            ],
+            correct: 0,
+            explanation: 'Earthquake drills and building codes are examples of disaster preparedness. Preparedness is important because: 1) Saves lives—practicing what to do during emergencies helps people react quickly and stay safe. 2) Reduces injuries—knowing safety procedures (e.g., Drop, Cover, Hold On) minimizes injuries. 3) Protects property—building codes ensure structures can withstand hazards, reducing damage. 4) Reduces panic—familiarity with procedures reduces panic during actual emergencies. 5) Faster recovery—prepared communities recover more quickly after disasters. 6) Builds resilience—preparedness is the foundation of community resilience to disasters. All schools and communities should have disaster preparedness plans.'
+        }, {
+            id: 95,
+            text: 'Which human activity causes the most harmful change in the natural environment? Describe three harmful effects of cutting down trees in the forest.',
+            options: [
+                'Swimming in the beach — low environmental impact',
+                'Cutting down trees in the forest — causes habitat loss, erosion, and climate change',
+                'Planting vegetables — provides food, can be sustainable',
+                'Recycling paper — conserves resources'
+            ],
+            correct: 1,
+            explanation: 'Cutting down trees (deforestation) causes the most harmful change to the natural environment. Three harmful effects: 1) Habitat loss—trees are homes for countless species of plants and animals. Deforestation destroys habitats, leading to biodiversity loss and extinctions. 2) Soil erosion—tree roots hold soil in place. Without trees, soil is washed away by rain, reducing soil fertility and causing landslides. 3) Climate change—trees absorb carbon dioxide (a greenhouse gas) from the atmosphere. When trees are cut down, CO₂ is released, contributing to global warming. 4) Water cycle disruption—trees play a key role in the water cycle, and deforestation leads to changes in rainfall patterns and water availability. Deforestation is a major environmental crisis that requires urgent action.'
+        }, {
+            id: 96,
+            text: 'Earth Day is celebrated around the world to raise awareness about environmental issues and encourage action to protect the planet. Activities include tree planting, clean-up drives, and educational campaigns. When is Earth Day celebrated every year? What is the purpose of Earth Day?',
+            options: [
+                'January 1 — New Year\'s Day',
+                'April 22 — Earth Day',
+                'June 12 — Philippine Independence Day',
+                'December 25 — Christmas Day'
+            ],
+            correct: 1,
+            explanation: 'Earth Day is celebrated on April 22 every year. The purpose of Earth Day is: 1) Raise awareness—to educate people about environmental issues such as climate change, pollution, biodiversity loss, and waste management. 2) Encourage action—to motivate individuals, communities, and governments to take action to protect the environment. 3) Promote sustainability—to encourage sustainable practices in everyday life (reducing, reusing, recycling, conserving resources). 4) Global solidarity—to bring people together around the world in a shared commitment to environmental protection. Earth Day is the largest secular observance in the world, with over a billion people participating in activities each year.'
+        }, {
+            id: 97,
+            text: 'Zero Waste Month is observed in the Philippines to promote waste reduction and responsible consumption. Activities include waste segregation campaigns, recycling drives, and education about the 5Rs. Which month is celebrated as Zero Waste Month in the Philippines? Why is it important to have a Zero Waste Month?',
+            options: [
+                'April — Earth Month',
+                'January — Zero Waste Month in the Philippines',
+                'October — National ICT Month',
+                'May — National Heritage Month'
+            ],
+            correct: 1,
+            explanation: 'Zero Waste Month is observed in January in the Philippines (Proclamation No. 760, s. 2014). It is important because: 1) Raise awareness—it focuses public attention on waste reduction and responsible consumption. 2) Promote the 5Rs—it encourages Reduce, Reuse, Recycle, Repair, Refuse, and Rot (composting). 3) Encourage action—it mobilizes individuals, schools, and communities to participate in waste reduction activities. 4) Support policy—it reinforces the goals of RA 9003 and promotes compliance with waste management laws. 5) Build habits—consistent promotion helps build sustainable habits that last beyond the month. Zero Waste Month is a key initiative for building a culture of environmental responsibility in the Philippines.'
+        }, {
+            id: 98,
+            text: 'The Department of Education (DepEd) has mandated the creation of the Youth for Environment in Schools Organization (YES-O) in all public schools. YES-O aims to develop environmental awareness and leadership among students. What is the name of the school-based organization mandated by DepEd for environmental protection? What are three goals of the YES-O program?',
+            options: [
+                'Boy Scouts — a youth organization',
+                'YES-O — Youth for Environment in Schools Organization',
+                'Red Cross — a humanitarian organization',
+                'PAGASA — weather agency'
+            ],
+            correct: 1,
+            explanation: 'YES-O (Youth for Environment in Schools Organization) is the mandated school-based environmental organization. Three goals: 1) Develop environmental awareness—educate students about environmental issues and the importance of protecting the environment. 2) Develop environmental leadership—train students to become environmental leaders and advocates in their schools and communities. 3) Promote environmental action—encourage students to participate in environmental activities (tree planting, clean-ups, waste segregation, composting). 4) Build a culture of environmental responsibility—foster values of stewardship and sustainable living among students. 5) Engage the community—connect schools with community environmental initiatives. YES-O is a key program for building environmental consciousness among the next generation of Filipinos.'
+        }, {
+            id: 99,
+            text: 'Which YES-O activity specifically helps increase the number of trees and prevent erosion? How does tree planting help prevent soil erosion?',
+            options: [
+                'Environmental quizzes — tests knowledge',
+                'Tree planting and growing — increases trees and prevents erosion',
+                'Clean-up drives — removes garbage',
+                'Waste segregation — separates waste'
+            ],
+            correct: 1,
+            explanation: 'Tree planting and growing is the YES-O activity that increases tree cover and prevents erosion. Tree planting helps prevent soil erosion because: 1) Tree roots bind the soil together, making it more resistant to being washed away by rain (root reinforcement). 2) The forest canopy (leaves and branches) slows rainfall, reducing the impact of raindrops on the soil surface (splash erosion). 3) Trees absorb water through their roots, reducing surface runoff that carries soil away. 4) Fallen leaves and organic matter create a protective layer on the soil surface, reducing erosion. 5) Trees also improve soil structure and increase organic matter, making soil more resilient. Tree planting is one of the most effective and simple ways to prevent soil erosion and restore degraded land.'
+        }, {
+            id: 100,
+            text: 'National Forest Protection Month is observed in the Philippines to raise awareness about the importance of forests and the threats they face. Activities include tree planting, forest patrols, and campaigns against illegal logging and forest fires. What is the purpose of National Forest Protection Month? What are two threats to Philippine forests that National Forest Protection Month aims to address?',
+            options: [
+                'To encourage mining and logging — harmful activities',
+                'To raise awareness to prevent forest fires and protect forests — conservation',
+                'To promote the use of plastic — not related to forests',
+                'To build more subdivisions in the forest — harmful development'
+            ],
+            correct: 1,
+            explanation: 'National Forest Protection Month aims to raise awareness and promote the protection of Philippine forests. Two threats it addresses: 1) Illegal logging—the unauthorized cutting of trees, which leads to deforestation, habitat loss, soil erosion, and climate change. 2) Forest fires—uncontrolled fires that destroy forests, often caused by human activities (e.g., burning fields, carelessness). 3) Land conversion—clearing forests for agriculture, mining, housing, and other developments. 4) Forest degradation—damage to forests from pollution, invasive species, and unsustainable practices. Forest protection is critical for biodiversity conservation, climate change mitigation, water resource protection, and disaster risk reduction. The Philippines lost significant forest cover over the last century, making forest protection a national priority.'
+        }];
+
+        // =========================================================================
+        // APP STATE
+        // =========================================================================
+        let questions = [...baseQuestions];
+        const STORAGE_KEY = 'eco-reviewer-progress-v1';
+
+        const state = {
+            currentIndex: 0,
+            answers: new Array(questions.length).fill(null), // null = unanswered, 0-3 = selected option
+            correctCount: 0,
+            wrongCount: 0,
+            answeredCount: 0,
+            hasAnsweredCurrent: false,
+            totalQuestions: questions.length,
+            finished: false,
+            questionOrder: baseQuestions.map(question => question.id)
+        };
+
+        // =========================================================================
+        // DOM REFS
+        // =========================================================================
+        const qNumberBadge = document.getElementById('qNumberBadge');
+        const qTextContent = document.getElementById('qTextContent');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackArea = document.getElementById('feedbackArea');
+        const fbIcon = document.getElementById('fbIcon');
+        const fbTitle = document.getElementById('fbTitle');
+        const fbExplain = document.getElementById('fbExplain');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressLabel = document.getElementById('progressLabel');
+        const answeredLabel = document.getElementById('answeredLabel');
+        const qNumDisplay = document.getElementById('qNumDisplay');
+        const totalQDisplay = document.getElementById('totalQDisplay');
+        const correctCountDisplay = document.getElementById('correctCount');
+        const wrongCountDisplay = document.getElementById('wrongCount');
+        const questionCard = document.getElementById('questionCard');
+        const resultScreen = document.getElementById('resultScreen');
+        const finalScore = document.getElementById('finalScore');
+        const finalCorrect = document.getElementById('finalCorrect');
+        const finalWrong = document.getElementById('finalWrong');
+        const finalUnanswered = document.getElementById('finalUnanswered');
+        const resultMessage = document.getElementById('resultMessage');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const progressOverview = document.getElementById('progressOverview');
+        const strengthList = document.getElementById('strengthList');
+        const weaknessList = document.getElementById('weaknessList');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        function syncQuestionsFromOrder() {
+            questions = state.questionOrder.map(questionId => baseQuestions.find(question => question.id === questionId)).filter(Boolean);
+            state.totalQuestions = questions.length;
+        }
+
+        function recalculateCounts() {
+            state.answeredCount = state.answers.filter(answer => answer !== null).length;
+            state.correctCount = state.answers.reduce((sum, answer, index) => {
+                if (answer !== null && answer === questions[index].correct) {
+                    return sum + 1;
+                }
+                return sum;
+            }, 0);
+            state.wrongCount = state.answers.reduce((sum, answer, index) => {
+                if (answer !== null && answer !== questions[index].correct) {
+                    return sum + 1;
+                }
+                return sum;
+            }, 0);
+            state.finished = state.answeredCount === state.totalQuestions;
+        }
+
+        function saveState() {
+            recalculateCounts();
+            try {
+                const payload = {
+                    currentIndex: state.currentIndex,
+                    answers: state.answers,
+                    correctCount: state.correctCount,
+                    wrongCount: state.wrongCount,
+                    answeredCount: state.answeredCount,
+                    totalQuestions: state.totalQuestions,
+                    finished: state.finished,
+                    questionOrder: state.questionOrder,
+                    savedAt: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (error) {
+                console.warn('Unable to save progress locally:', error);
+            }
+        }
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== baseQuestions.length) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    return;
+                }
+                state.answers = saved.answers.slice();
+                state.questionOrder = Array.isArray(saved.questionOrder) && saved.questionOrder.length === baseQuestions.length
+                    ? saved.questionOrder.slice()
+                    : baseQuestions.map(question => question.id);
+                syncQuestionsFromOrder();
+                state.currentIndex = Math.min(Math.max(Number(saved.currentIndex) || 0, 0), questions.length - 1);
+                state.finished = Boolean(saved.finished);
+                recalculateCounts();
+            } catch (error) {
+                console.warn('Unable to restore saved progress:', error);
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        }
+
+        function getTopicGroups() {
+            return [
+                { name: 'Ecosystems', keywords: ['ecosystem', 'habitat', 'forest', 'mangrove', 'coral', 'seagrass', 'grassland', 'biome', 'biodiversity'] },
+                { name: 'Food Chain', keywords: ['food chain', 'producer', 'consumer', 'decomposer', 'grasshopper', 'frog', 'snake', 'eagle', 'energy flow'] },
+                { name: 'Waste Management', keywords: ['reduce', 'reuse', 'recycle', 'repair', 'refuse', 'rot', 'biodegradable', 'waste', 'garbage', 'compost', 'segregation'] },
+                { name: 'Pollution', keywords: ['pollution', 'air pollution', 'water pollution', 'land pollution', 'red tide', 'global warming', 'thermal', 'toxic', 'smoke', 'wastewater'] },
+                { name: 'Laws & Agencies', keywords: ['RA 9003', 'RA 8749', 'RA 9275', 'RA 9512', 'RA 6969', 'DENR', 'PAGASA', 'DepEd', 'TESDA', 'DSWD', 'law'] }
+            ];
+        }
+
+        function renderAnalyticTabs() {
+            const answered = state.answers.filter(answer => answer !== null).length;
+            const pct = Math.round((answered / state.totalQuestions) * 100);
+            const correct = state.correctCount;
+            const wrong = state.wrongCount;
+            const unanswered = state.totalQuestions - answered;
+
+            progressOverview.innerHTML = `
+                <div class="mini-stat">
+                    <span class="mini-label">Answered</span>
+                    <span class="mini-value">${answered}/${state.totalQuestions}</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Correct</span>
+                    <span class="mini-value">${correct}</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Wrong</span>
+                    <span class="mini-value">${wrong}</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Progress</span>
+                    <span class="mini-value">${pct}%</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Unanswered</span>
+                    <span class="mini-value">${unanswered}</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Status</span>
+                    <span class="mini-value">${state.finished ? 'Done' : 'In progress'}</span>
+                </div>
+            `;
+
+            const topicGroups = getTopicGroups();
+            const strengthData = [];
+            const weaknessData = [];
+
+            topicGroups.forEach(group => {
+                let groupCorrect = 0;
+                let groupTotal = 0;
+                questions.forEach((question, index) => {
+                    const text = `${question.text} ${question.options.join(' ')}`.toLowerCase();
+                    const matches = group.keywords.some(keyword => text.includes(keyword.toLowerCase()));
+                    if (!matches) return;
+                    if (state.answers[index] !== null) {
+                        groupTotal += 1;
+                        if (state.answers[index] === question.correct) {
+                            groupCorrect += 1;
+                        }
+                    }
+                });
+
+                if (groupTotal > 0) {
+                    const accuracy = Math.round((groupCorrect / groupTotal) * 100);
+                    const item = `${group.name} (${accuracy}% accuracy)`;
+                    if (accuracy >= 60) strengthData.push(item);
+                    else weaknessData.push(item);
+                }
+            });
+
+            if (strengthData.length === 0) {
+                strengthList.innerHTML = '<li><strong>No strength yet.</strong> Answer a few more questions to begin tracking your strongest topics.</li>';
+            } else {
+                strengthList.innerHTML = strengthData.slice(0, 5).map(item => `<li><strong>Strong area:</strong> ${item}</li>`).join('');
+            }
+
+            if (weaknessData.length === 0) {
+                weaknessList.innerHTML = '<li><strong>Great job!</strong> You are showing balanced performance across all topics.</li>';
+            } else {
+                weaknessList.innerHTML = weaknessData.slice(0, 5).map(item => `<li><strong>Focus area:</strong> ${item}</li>`).join('');
+            }
+        }
+
+        function setActiveTab(tabName) {
+            tabButtons.forEach(button => {
+                button.classList.toggle('active', button.dataset.tab === tabName);
+            });
+            tabPanels.forEach(panel => {
+                panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+            });
+        }
+
+        function reshuffleQuestions() {
+            const currentOrder = state.questionOrder.length ? state.questionOrder.slice() : baseQuestions.map(question => question.id);
+            const shuffledOrder = currentOrder.slice();
+
+            for (let i = shuffledOrder.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledOrder[i], shuffledOrder[j]] = [shuffledOrder[j], shuffledOrder[i]];
+            }
+
+            const reorderedAnswers = new Array(questions.length).fill(null);
+            currentOrder.forEach((questionId, oldIndex) => {
+                const newIndex = shuffledOrder.indexOf(questionId);
+                if (newIndex !== -1) {
+                    reorderedAnswers[newIndex] = state.answers[oldIndex];
+                }
+            });
+
+            state.questionOrder = shuffledOrder;
+            state.answers = reorderedAnswers;
+            state.currentIndex = 0;
+            syncQuestionsFromOrder();
+            recalculateCounts();
+            saveState();
+            renderQuestion(0);
+            updateProgress();
+            correctCountDisplay.textContent = state.correctCount;
+            wrongCountDisplay.textContent = state.wrongCount;
+        }
+
+        // =========================================================================
+        // RENDER FUNCTIONS
+        // =========================================================================
+        function renderQuestion(index) {
+            const q = questions[index];
+            if (!q) return;
+
+            // Update header
+            qNumDisplay.textContent = index + 1;
+            totalQDisplay.textContent = state.totalQuestions;
+
+            // Badge
+            qNumberBadge.textContent = `Question ${index + 1}`;
+
+            // Question text with possible passage formatting
+            let textHtml = q.text;
+            // If the text has a passage-like structure, wrap it
+            if (textHtml.includes('Read the') || textHtml.includes('Study the')) {
+                // Already has formatting, just display
+                qTextContent.innerHTML = textHtml;
+            } else {
+                qTextContent.innerHTML = textHtml;
+            }
+
+            // Options
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                btn.dataset.index = i;
+                btn.innerHTML = `
+                    <span class="letter">${letters[i]}</span>
+                    <span class="option-text">${opt}</span>
+                `;
+                btn.addEventListener('click', () => handleOptionClick(index, i));
+                optionsContainer.appendChild(btn);
+            });
+
+            // Restore answer state if already answered
+            const savedAnswer = state.answers[index];
+            if (savedAnswer !== null) {
+                const allBtns = optionsContainer.querySelectorAll('.option-btn');
+                allBtns.forEach((btn, i) => {
+                    btn.classList.add('disabled');
+                    if (i === savedAnswer) {
+                        if (i === q.correct) {
+                            btn.classList.add('correct');
+                        } else {
+                            btn.classList.add('wrong');
+                        }
+                    }
+                    if (i === q.correct && i !== savedAnswer) {
+                        btn.classList.add('reveal-correct');
+                    }
+                });
+                state.hasAnsweredCurrent = true;
+                // Show feedback
+                showFeedback(index);
+            } else {
+                state.hasAnsweredCurrent = false;
+                feedbackArea.classList.remove('show', 'correct-feedback', 'wrong-feedback');
+                feedbackArea.style.display = 'none';
+            }
+
+            // Update progress
+            updateProgress();
+
+            // Navigation buttons
+            prevBtn.disabled = index === 0;
+            const isLast = index === state.totalQuestions - 1;
+            const allAnswered = state.answers.every(a => a !== null);
+            if (isLast && allAnswered) {
+                nextBtn.textContent = '📊 See Results';
+            } else if (isLast) {
+                nextBtn.textContent = '📊 Results';
+            } else {
+                nextBtn.textContent = 'Next ➡';
+            }
+
+            // Scroll to top of card
+            questionCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleOptionClick(qIndex, optIndex) {
+            if (state.answers[qIndex] !== null) return; // Already answered
+
+            const q = questions[qIndex];
+            const isCorrect = optIndex === q.correct;
+
+            // Save answer
+            state.answers[qIndex] = optIndex;
+            state.hasAnsweredCurrent = true;
+
+            // Update counts
+            if (isCorrect) {
+                state.correctCount++;
+            } else {
+                state.wrongCount++;
+            }
+            state.answeredCount++;
+
+            // Update UI
+            const btns = optionsContainer.querySelectorAll('.option-btn');
+            btns.forEach((btn, i) => {
+                btn.classList.add('disabled');
+                if (i === optIndex) {
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                }
+                if (i === q.correct && i !== optIndex) {
+                    btn.classList.add('reveal-correct');
+                }
+            });
+
+            // Show feedback
+            showFeedback(qIndex);
+
+            // Update stats
+            correctCountDisplay.textContent = state.correctCount;
+            wrongCountDisplay.textContent = state.wrongCount;
+            updateProgress();
+            saveState();
+
+            // Confetti on correct
+            if (isCorrect) {
+                triggerConfetti(8);
+            }
+
+            // Auto advance? No, let user click Next
+        }
+
+        function showFeedback(index) {
+            const q = questions[index];
+            const selected = state.answers[index];
+            if (selected === null) return;
+
+            const isCorrect = selected === q.correct;
+            const letters = ['A', 'B', 'C', 'D'];
+
+            feedbackArea.style.display = 'block';
+            feedbackArea.className = 'feedback-area show';
+            feedbackArea.classList.add(isCorrect ? 'correct-feedback' : 'wrong-feedback');
+
+            fbIcon.textContent = isCorrect ? '✅' : '❌';
+            fbTitle.textContent = isCorrect ? 'Correct!' : 'Not quite.';
+
+            const correctLetter = letters[q.correct];
+            const correctText = q.options[q.correct];
+            const selectedLetter = letters[selected];
+            const selectedText = q.options[selected];
+
+            let explainText = q.explanation;
+            if (!isCorrect) {
+                explainText = `You chose <strong>${selectedLetter}: ${selectedText}</strong>. The correct answer is <strong>${correctLetter}: ${correctText}</strong>. ${q.explanation}`;
+            } else {
+                explainText = `<strong>${correctLetter}: ${correctText}</strong> — ${q.explanation}`;
+            }
+            fbExplain.innerHTML = explainText;
+        }
+
+        function updateProgress() {
+            recalculateCounts();
+            const answered = state.answers.filter(a => a !== null).length;
+            const pct = Math.round((answered / state.totalQuestions) * 100);
+            progressFill.style.width = pct + '%';
+            progressLabel.textContent = pct + '% Complete';
+            answeredLabel.textContent = answered + ' answered';
+            qNumDisplay.textContent = state.currentIndex + 1;
+            totalQDisplay.textContent = state.totalQuestions;
+            correctCountDisplay.textContent = state.correctCount;
+            wrongCountDisplay.textContent = state.wrongCount;
+            renderAnalyticTabs();
+        }
+
+        // =========================================================================
+        // NAVIGATION
+        // =========================================================================
+        function goToPrev() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                saveState();
+                renderQuestion(state.currentIndex);
+            }
+        }
+
+        function goToNext() {
+            // Check if current question is answered, if not, alert
+            if (state.answers[state.currentIndex] === null) {
+                alert('📝 Please answer the question before moving on.');
+                return;
+            }
+
+            if (state.currentIndex === state.totalQuestions - 1) {
+                // Check if all answered
+                const allAnswered = state.answers.every(a => a !== null);
+                if (allAnswered) {
+                    showResults();
+                } else {
+                    const unanswered = state.answers.filter(a => a === null).length;
+                    alert(`⚠️ You have ${unanswered} unanswered question(s). Please answer all questions before viewing results.`);
+                    // Jump to first unanswered
+                    const firstUnanswered = state.answers.indexOf(null);
+                    if (firstUnanswered !== -1) {
+                        state.currentIndex = firstUnanswered;
+                        saveState();
+                        renderQuestion(state.currentIndex);
+                    }
+                }
+                return;
+            }
+
+            state.currentIndex++;
+            saveState();
+            renderQuestion(state.currentIndex);
+        }
+
+        // =========================================================================
+        // RESULTS
+        // =========================================================================
+        function showResults() {
+            recalculateCounts();
+            const total = state.totalQuestions;
+            const correct = state.correctCount;
+            const wrong = state.wrongCount;
+            const unanswered = state.answers.filter(a => a === null).length;
+
+            state.finished = true;
+            questionCard.style.display = 'none';
+            resultScreen.classList.add('show');
+
+            finalScore.textContent = `${correct} / ${total}`;
+            finalCorrect.textContent = correct;
+            finalWrong.textContent = wrong;
+            finalUnanswered.textContent = unanswered;
+
+            const pct = Math.round((correct / total) * 100);
+            let msg = '';
+            if (pct >= 90) msg = '🌟 Outstanding! You are an Eco-Champion! Keep protecting our planet! 🌍';
+            else if (pct >= 70) msg = '👏 Great job! You have a solid understanding of environmental science. Keep learning! 📚';
+            else if (pct >= 50) msg = '🌱 Good effort! Review the topics you missed and try again. You can do it! 💪';
+            else msg = '📖 Keep studying! Environmental science is important. Review the explanations and try again. 🌿';
+            resultMessage.textContent = msg;
+
+            // Confetti celebration if score >= 70
+            if (pct >= 70) {
+                triggerConfetti(50);
+            }
+
+            // Update progress to 100%
+            progressFill.style.width = '100%';
+            progressLabel.textContent = '100% Complete';
+            saveState();
+            renderAnalyticTabs();
+        }
+
+        function resetAll() {
+            state.currentIndex = 0;
+            state.answers = new Array(baseQuestions.length).fill(null);
+            state.correctCount = 0;
+            state.wrongCount = 0;
+            state.answeredCount = 0;
+            state.hasAnsweredCurrent = false;
+            state.finished = false;
+            state.questionOrder = baseQuestions.map(question => question.id);
+            questions = [...baseQuestions];
+            state.totalQuestions = questions.length;
+
+            localStorage.removeItem(STORAGE_KEY);
+            resultScreen.classList.remove('show');
+            questionCard.style.display = 'flex';
+            renderQuestion(0);
+            updateProgress();
+            correctCountDisplay.textContent = '0';
+            wrongCountDisplay.textContent = '0';
+            confettiContainer.innerHTML = '';
+        }
+
+        // =========================================================================
+        // CONFETTI
+        // =========================================================================
+        function triggerConfetti(count = 20) {
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#ff9ff3', '#54a0ff', '#f368e0', '#ff9f43', '#00d2d3', '#10ac84'];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                const size = 6 + Math.random() * 12;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const duration = 1.5 + Math.random() * 2.5;
+                const delay = Math.random() * 0.8;
+                const rotation = Math.random() * 720;
+                piece.style.cssText = `
+                    left: ${left}%;
+                    width: ${size}px;
+                    height: ${size * (0.6 + Math.random() * 0.8)}px;
+                    background: ${color};
+                    animation-duration: ${duration}s;
+                    animation-delay: ${delay}s;
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                    transform: rotate(${rotation}deg);
+                `;
+                confettiContainer.appendChild(piece);
+                setTimeout(() => piece.remove(), (duration + delay) * 1000 + 200);
+            }
+        }
+
+        // =========================================================================
+        // KEYBOARD SUPPORT
+        // =========================================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (resultScreen.classList.contains('show')) return;
+                goToNext();
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (resultScreen.classList.contains('show')) return;
+                goToPrev();
+            }
+            // Number keys 1-4 for options
+            if (['1', '2', '3', '4'].includes(e.key) && !resultScreen.classList.contains('show')) {
+                const idx = parseInt(e.key) - 1;
+                if (state.answers[state.currentIndex] === null) {
+                    const btns = optionsContainer.querySelectorAll('.option-btn');
+                    if (btns[idx]) btns[idx].click();
+                }
+            }
+        });
+
+        // =========================================================================
+        // EVENT LISTENERS
+        // =========================================================================
+        prevBtn.addEventListener('click', goToPrev);
+        nextBtn.addEventListener('click', goToNext);
+        shuffleBtn.addEventListener('click', reshuffleQuestions);
+        resetBtn.addEventListener('click', resetAll);
+        restartBtn.addEventListener('click', resetAll);
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => setActiveTab(button.dataset.tab));
+        });
+
+        // =========================================================================
+        // INIT
+        // =========================================================================
+        loadSavedState();
+        totalQDisplay.textContent = state.totalQuestions;
+        setActiveTab('progress');
+        if (state.finished) {
+            showResults();
+        } else {
+            renderQuestion(state.currentIndex);
+            updateProgress();
+        }
+        correctCountDisplay.textContent = state.correctCount;
+        wrongCountDisplay.textContent = state.wrongCount;
+
+        console.log('🌿 Eco-Reviewer loaded! Answer all 100 questions to see your score.');
+        console.log('💡 Tips: Use ← → arrow keys to navigate, or 1-4 keys to select answers.');
+    </script>
+
+</body>
+</html>
