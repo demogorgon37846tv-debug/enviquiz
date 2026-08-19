@@ -842,7 +842,7 @@
         <header class="reviewer-header">
             <h1><span>🌿</span> Eco-Reviewer</h1>
             <div class="header-stats">
-                <span class="stat-item">📝 <span class="num" id="qNumDisplay">1</span>/<span id="totalQDisplay">250</span></span>
+                <span class="stat-item">📝 <span class="num" id="qNumDisplay">1</span>/<span id="totalQDisplay">450</span></span>
                 <span class="stat-item">✅ <span class="num" id="correctCount">0</span></span>
                 <span class="stat-item">❌ <span class="num" id="wrongCount">0</span></span>
             </div>
@@ -859,13 +859,14 @@
             </div>
         </div>
 
-        <!-- PART TABS (5 parts × 50 questions) -->
+        <!-- PART TABS (6 sections including the advanced challenge set) -->
         <div class="part-tabs" id="partTabs" aria-label="Question parts">
             <button class="part-tab-btn active" data-part="0">🌱 Part 1 <span class="badge">1-50</span></button>
             <button class="part-tab-btn" data-part="1">🌿 Part 2 <span class="badge">51-100</span></button>
             <button class="part-tab-btn" data-part="2">🌳 Part 3 <span class="badge">101-150</span></button>
             <button class="part-tab-btn" data-part="3">🌊 Part 4 <span class="badge">151-200</span></button>
             <button class="part-tab-btn" data-part="4">🏛️ Part 5 <span class="badge">201-250</span></button>
+            <button class="part-tab-btn" data-part="5">🚀 Part 6 <span class="badge">251-450</span></button>
         </div>
 
         <!-- PART DESCRIPTION -->
@@ -921,7 +922,7 @@
         <div class="result-screen" id="resultScreen">
             <div class="big-icon">🏆</div>
             <h2>You're Finished!</h2>
-            <div class="score-display" id="finalScore">0 / 250</div>
+            <div class="score-display" id="finalScore">0 / 450</div>
             <div class="score-label">Your Score</div>
             <div class="result-stats">
                 <div class="stat-box correct-stat">
@@ -969,11 +970,15 @@
             {
                 title: '🏛️ Part V: Climate Change, Disaster Risk Reduction, and Initiatives',
                 description: 'Address the urgent challenge of climate change and learn disaster preparedness strategies. Discover how individual and collective actions build resilience and sustainable futures.'
+            },
+            {
+                title: '🚀 Part VI: Advance Level',
+                description: 'Tackle advanced environmental scenarios, challenge your reasoning, and apply higher-order sustainability thinking to real-world climate, waste, and ecosystem issues.'
             }
         ];
 
         // =========================================================================
-        // DATA: 250 PISA-LEVEL QUESTIONS (5 parts × 50)
+        // DATA: 450 ENVIRONMENTAL QUESTIONS (6 parts total, including Part VI advanced level)
         // =========================================================================
         const BASE_QUESTIONS = [
             // ============================================================
@@ -2934,13 +2939,2411 @@
                 correct: 1,
                 explanation: 'Reducing energy use, using reusable items, and supporting renewable energy are effective individual actions to address climate change. These actions reduce greenhouse gas emissions and waste. Driving less, using energy-efficient appliances, refusing single-use plastics, and supporting clean energy are all things individuals can do. Collective individual actions can have a significant impact on reducing climate change. 🔔 Pax Silica: Every action we take, no matter how small, is a prayer for Earth\'s recovery. United in purpose, we can transform the climate crisis into an opportunity for global renewal and lasting peace.'
             }
+        ,
+{
+            id: 251,
+            text: "A town plants 5,000 trees and reduces vehicle use by 20%. Five years later, scientists observe slower growth in atmospheric carbon dioxide levels near the town. Which conclusion is best supported?",
+            context: "",
+            options: [
+                "Trees produce carbon dioxide faster than cars.",
+                "Reducing fuel use and planting trees can help lower carbon emissions.",
+                "Trees stop climate change completely.",
+                "Vehicle use has no effect on the environment."
+            ],
+            correct: 1,
+            explanation: "The combination of planting trees (which absorb CO₂) and reducing vehicle use (which cuts emissions) directly lowers atmospheric CO₂. This shows that human actions can help mitigate climate change."
+        }, {
+            id: 252,
+            text: "Four schools proposed projects to help reduce global warming. Which school's project is most likely to help reduce greenhouse gases?",
+            context: "School A: Increase coal use\nSchool B: Plant trees\nSchool C: Burn plastic waste\nSchool D: Remove green spaces",
+            options: [
+                "School A – Increase coal use",
+                "School B – Plant trees",
+                "School C – Burn plastic waste",
+                "School D – Remove green spaces"
+            ],
+            correct: 1,
+            explanation: "Trees absorb carbon dioxide, a major greenhouse gas. Planting trees directly reduces atmospheric CO₂, helping to slow global warming."
+        }, {
+            id: 253,
+            text: "Scientists compared two communities. Community X has high tree density and lower average temperature. Community Y has low tree density and higher average temperature. What is the most reasonable explanation?",
+            context: "",
+            options: [
+                "Trees absorb CO₂ and help moderate temperatures.",
+                "Trees produce greenhouse gases.",
+                "Trees increase fossil fuel use.",
+                "Trees cause global warming."
+            ],
+            correct: 0,
+            explanation: "Trees cool the environment through shade and by absorbing CO₂, a greenhouse gas. More trees generally mean cooler local temperatures."
+        }, {
+            id: 254,
+            text: "A city plans to lower emissions. Which action would have the greatest long-term effect?",
+            context: "",
+            options: [
+                "Using more disposable products",
+                "Building more parking lots",
+                "Switching public transport to renewable energy",
+                "Increasing coal consumption"
+            ],
+            correct: 2,
+            explanation: "Switching to renewable energy for public transport reduces fossil fuel use over the long term, cutting greenhouse gas emissions significantly."
+        }, {
+            id: 255,
+            text: "Rising sea levels threaten coastal villages. Which action addresses the root cause of the problem?",
+            context: "",
+            options: [
+                "Increasing fossil fuel consumption",
+                "Reducing greenhouse gas emissions",
+                "Building more landfills",
+                "Producing more plastic bags"
+            ],
+            correct: 1,
+            explanation: "Rising sea levels are primarily caused by global warming from greenhouse gas emissions. Reducing emissions tackles the root cause."
+        }, {
+            id: 256,
+            text: "A school produces the following waste each week: 25 kg fruit peels, 15 kg plastic wrappers, 10 kg aluminum cans. Which strategy would MOST reduce landfill waste?",
+            context: "",
+            options: [
+                "Throw everything together.",
+                "Burn all waste.",
+                "Compost fruit peels and recycle cans.",
+                "Bury all materials."
+            ],
+            correct: 2,
+            explanation: "Composting organic waste (fruit peels) and recycling metals (cans) diverts the largest amount of waste from landfills."
+        }, {
+            id: 257,
+            text: "A student refuses a plastic straw and uses a reusable tumbler. Which two Rs are demonstrated?",
+            context: "",
+            options: [
+                "Recycle and Rot",
+                "Refuse and Reuse",
+                "Reduce and Rot",
+                "Recycle and Reduce"
+            ],
+            correct: 1,
+            explanation: "Refusing the straw prevents waste at the source, and reusing the tumbler avoids single-use items. These are the first two Rs of waste reduction."
+        }, {
+            id: 258,
+            text: "A community notices its landfill is filling rapidly. Which action would have the greatest impact?",
+            context: "",
+            options: [
+                "Increasing single-use plastics",
+                "Practicing the 5Rs",
+                "Mixing all waste types",
+                "Throwing recyclable materials into landfills"
+            ],
+            correct: 1,
+            explanation: "The 5Rs (Refuse, Reduce, Reuse, Recycle, Rot) comprehensively reduce waste generation and divert materials from landfills."
+        }, {
+            id: 259,
+            text: "Which household contributes least to waste generation?",
+            context: "",
+            options: [
+                "Buying bottled water daily",
+                "Using reusable containers",
+                "Using disposable plates every meal",
+                "Replacing items before needed"
+            ],
+            correct: 1,
+            explanation: "Reusable containers eliminate single-use packaging waste, making this household the lowest waste generator."
+        }, {
+            id: 260,
+            text: "A family composts kitchen scraps. What environmental benefit is most likely?",
+            context: "",
+            options: [
+                "Increased landfill waste",
+                "Production of useful fertilizer",
+                "More plastic pollution",
+                "Faster fossil fuel formation"
+            ],
+            correct: 1,
+            explanation: "Composting turns organic waste into nutrient-rich fertilizer, reducing the need for chemical fertilizers and lowering landfill methane."
+        }, {
+            id: 261,
+            text: "A river downstream from a city has fewer fish than a river upstream. What is the best explanation?",
+            context: "",
+            options: [
+                "Water pollution affected aquatic life.",
+                "Fish dislike cities.",
+                "Rivers naturally remove fish.",
+                "Trees forced fish away."
+            ],
+            correct: 0,
+            explanation: "Cities often discharge pollutants into rivers, harming aquatic ecosystems and reducing fish populations downstream."
+        }, {
+            id: 262,
+            text: "Which action would most likely improve air quality?",
+            context: "",
+            options: [
+                "More vehicle use",
+                "Open burning of waste",
+                "Increased public transportation",
+                "More fossil fuel consumption"
+            ],
+            correct: 2,
+            explanation: "Public transportation reduces the number of vehicles on the road, cutting emissions and improving air quality."
+        }, {
+            id: 263,
+            text: "Residents complain about constant loud construction work. Which type of pollution is being discussed?",
+            context: "",
+            options: [
+                "Air",
+                "Water",
+                "Noise",
+                "Land"
+            ],
+            correct: 2,
+            explanation: "Loud construction noise is a form of noise pollution, which affects human health and well-being."
+        }, {
+            id: 264,
+            text: "Which situation shows a combination of land and water pollution?",
+            context: "",
+            options: [
+                "Factory smoke entering the atmosphere",
+                "Garbage thrown into a river from an open dumpsite",
+                "Loud music near a school",
+                "Tree planting activities"
+            ],
+            correct: 1,
+            explanation: "Garbage from a dumpsite (land pollution) entering a river (water pollution) represents both types of pollution simultaneously."
+        }, {
+            id: 265,
+            text: "A city government has limited funds and wants to improve public health. Which action should be prioritized?",
+            context: "",
+            options: [
+                "Reduce air pollution from vehicles",
+                "Increase noise levels",
+                "Remove recycling programs",
+                "Encourage littering"
+            ],
+            correct: 0,
+            explanation: "Air pollution has direct, severe health impacts. Reducing vehicle emissions provides the greatest public health benefit."
+        }, {
+            id: 266,
+            text: "A coral reef supports hundreds of fish species. After pollution damages the reef, many fish disappear. Which conclusion is best supported?",
+            context: "",
+            options: [
+                "Coral reefs are important habitats.",
+                "Fish do not depend on coral reefs.",
+                "Pollution increases biodiversity.",
+                "Coral reefs are unnecessary."
+            ],
+            correct: 0,
+            explanation: "The loss of fish after reef damage shows that coral reefs are essential habitats that support marine biodiversity."
+        }, {
+            id: 267,
+            text: "Why is the loss of one endangered species a concern?",
+            context: "",
+            options: [
+                "Ecosystems are interconnected.",
+                "Species have no environmental role.",
+                "Biodiversity decreases pollution automatically.",
+                "Extinction improves ecosystems."
+            ],
+            correct: 0,
+            explanation: "Species are connected in food webs. Losing one can disrupt the entire ecosystem, affecting many other species."
+        }, {
+            id: 268,
+            text: "Scientists discover a forest with many unique organisms not found elsewhere. Why should the area be protected?",
+            context: "",
+            options: [
+                "High biodiversity increases ecosystem value.",
+                "Unique species have no importance.",
+                "Cutting the forest improves biodiversity.",
+                "Species diversity reduces oxygen."
+            ],
+            correct: 0,
+            explanation: "Areas with high biodiversity are valuable for ecological stability, genetic resources, and scientific study."
+        }, {
+            id: 269,
+            text: "Which activity poses the greatest threat to biodiversity?",
+            context: "",
+            options: [
+                "Reforestation",
+                "Habitat destruction",
+                "Recycling",
+                "Water conservation"
+            ],
+            correct: 1,
+            explanation: "Habitat destruction is the leading cause of biodiversity loss, as it eliminates the homes and resources species need to survive."
+        }, {
+            id: 270,
+            text: "The Philippine Eagle population continues to decline. Which strategy is most likely to help?",
+            context: "",
+            options: [
+                "Protecting forests",
+                "Increasing deforestation",
+                "Destroying habitats",
+                "Expanding pollution"
+            ],
+            correct: 0,
+            explanation: "Protecting forests preserves the eagle's habitat, allowing its population to recover."
+        }, {
+            id: 271,
+            text: "After a hillside was cleared of trees, heavy rains caused soil to wash into rivers. Which role of forests was lost?",
+            context: "",
+            options: [
+                "Soil erosion prevention",
+                "Fossil fuel production",
+                "Pollution generation",
+                "Noise control"
+            ],
+            correct: 0,
+            explanation: "Tree roots bind soil, preventing erosion. Without trees, rainwater washes soil into rivers."
+        }, {
+            id: 272,
+            text: "A village experiences frequent flooding after years of deforestation. What is the most reasonable explanation?",
+            context: "",
+            options: [
+                "Trees help absorb excess water.",
+                "Trees create floods.",
+                "Floods occur because forests were planted.",
+                "Trees prevent rainfall."
+            ],
+            correct: 0,
+            explanation: "Trees absorb rainwater and slow runoff. Deforestation reduces this absorption, increasing flood risk."
+        }, {
+            id: 273,
+            text: "Why is reforestation considered a long-term environmental solution?",
+            context: "",
+            options: [
+                "Trees improve multiple environmental conditions.",
+                "Trees create waste.",
+                "Trees increase carbon emissions.",
+                "Trees remove oxygen."
+            ],
+            correct: 0,
+            explanation: "Reforestation addresses climate change, biodiversity loss, soil erosion, and water quality simultaneously."
+        }, {
+            id: 274,
+            text: "Which community decision best supports sustainable forest management?",
+            context: "",
+            options: [
+                "Replanting trees after harvesting",
+                "Clearing forests permanently",
+                "Burning forest land",
+                "Ignoring degraded areas"
+            ],
+            correct: 0,
+            explanation: "Replanting ensures forest regeneration, maintaining the ecosystem for future use."
+        }, {
+            id: 275,
+            text: "If forests continue to disappear, which consequence is most likely?",
+            context: "",
+            options: [
+                "Increased habitat loss",
+                "Greater biodiversity",
+                "Less flooding everywhere",
+                "More oxygen production"
+            ],
+            correct: 0,
+            explanation: "Forest loss directly destroys habitats, threatening countless species and reducing biodiversity."
+        }, {
+            id: 276,
+            text: "A town's watershed supplies drinking water for thousands of people. Why should nearby forests be protected?",
+            context: "",
+            options: [
+                "Forests help maintain watershed health.",
+                "Forests consume all freshwater.",
+                "Forests cause droughts.",
+                "Forests reduce water quality."
+            ],
+            correct: 0,
+            explanation: "Forests filter water, regulate flow, and prevent erosion, keeping watersheds healthy and water clean."
+        }, {
+            id: 277,
+            text: "Which household practice conserves the most water?",
+            context: "",
+            options: [
+                "Letting faucets run continuously",
+                "Repairing leaking pipes",
+                "Washing one cup at a time",
+                "Ignoring leaks"
+            ],
+            correct: 1,
+            explanation: "Fixing leaks prevents continuous water loss, saving more water than any other single action."
+        }, {
+            id: 278,
+            text: "During a drought, which action is most responsible?",
+            context: "",
+            options: [
+                "Watering sidewalks",
+                "Fixing leaks immediately",
+                "Leaving faucets open",
+                "Filling pools daily"
+            ],
+            correct: 1,
+            explanation: "Fixing leaks is the only responsible action that conserves water during a drought."
+        }, {
+            id: 279,
+            text: "Why is freshwater conservation necessary even though Earth has large oceans?",
+            context: "",
+            options: [
+                "Ocean water is not the main source of drinking water.",
+                "Oceans provide unlimited freshwater.",
+                "Oceans replace rivers directly.",
+                "Freshwater is unnecessary."
+            ],
+            correct: 0,
+            explanation: "Oceans are salty and not drinkable. Freshwater comes from rivers, lakes, and groundwater, which are limited."
+        }, {
+            id: 280,
+            text: "Which school initiative would most effectively conserve water?",
+            context: "",
+            options: [
+                "Repairing leaking faucets",
+                "Increasing water waste",
+                "Leaving taps open during cleaning",
+                "Running hoses continuously"
+            ],
+            correct: 0,
+            explanation: "Repairing leaks prevents unnecessary water loss and is the most effective conservation measure."
+        }, {
+            id: 281,
+            text: "A disease eliminates most decomposers in a forest. What is the most likely result?",
+            context: "",
+            options: [
+                "Dead organisms accumulate.",
+                "More nutrients become available.",
+                "Producers disappear immediately.",
+                "Climate change stops."
+            ],
+            correct: 0,
+            explanation: "Decomposers break down dead matter. Without them, organic material piles up, and nutrients are not recycled."
+        }, {
+            id: 282,
+            text: "Why are producers essential in an ecosystem?",
+            context: "",
+            options: [
+                "They make food that supports other organisms.",
+                "They consume all animals.",
+                "They destroy nutrients.",
+                "They break down dead matter."
+            ],
+            correct: 0,
+            explanation: "Producers (plants) create energy through photosynthesis, forming the base of the food web."
+        }, {
+            id: 283,
+            text: "A hawk feeds on small mammals that eat plants. The hawk is classified as a:",
+            context: "",
+            options: [
+                "Producer",
+                "Decomposer",
+                "Consumer",
+                "Fertilizer"
+            ],
+            correct: 2,
+            explanation: "A hawk eats other organisms, making it a consumer (specifically a secondary or tertiary consumer)."
+        }, {
+            id: 284,
+            text: "Which event would most disrupt an ecosystem?",
+            context: "",
+            options: [
+                "Loss of several key species",
+                "Planting additional trees",
+                "Recycling paper",
+                "Composting leaves"
+            ],
+            correct: 0,
+            explanation: "Key species play critical roles. Losing them can cascade through the food web, disrupting the entire ecosystem."
+        }, {
+            id: 285,
+            text: "In an ecosystem, consumers ultimately depend on:",
+            context: "",
+            options: [
+                "Producers",
+                "Rock formations",
+                "Plastic waste",
+                "Fossil fuels"
+            ],
+            correct: 0,
+            explanation: "All consumers get energy directly or indirectly from producers (plants) through the food chain."
+        }, {
+            id: 286,
+            text: "A city must choose between solar panels and a new coal plant. Which option is more sustainable?",
+            context: "",
+            options: [
+                "Coal plant",
+                "Solar panels",
+                "Both equally",
+                "Neither"
+            ],
+            correct: 1,
+            explanation: "Solar energy is renewable and clean, while coal is finite and polluting."
+        }, {
+            id: 287,
+            text: "Why are fossil fuels considered non-renewable?",
+            context: "",
+            options: [
+                "They are replaced quickly.",
+                "They take very long periods to form.",
+                "They are produced daily.",
+                "They come from sunlight."
+            ],
+            correct: 1,
+            explanation: "Fossil fuels take millions of years to form, so they cannot be replaced within human timescales."
+        }, {
+            id: 288,
+            text: "Which energy source can be continuously replenished naturally?",
+            context: "",
+            options: [
+                "Oil",
+                "Coal",
+                "Wind",
+                "Natural Gas"
+            ],
+            correct: 2,
+            explanation: "Wind is a renewable resource that is continuously replenished by natural processes."
+        }, {
+            id: 289,
+            text: "A country wants to reduce dependence on limited resources. Which strategy is most effective?",
+            context: "",
+            options: [
+                "Expanding renewable energy",
+                "Increasing coal use",
+                "Consuming resources faster",
+                "Ignoring conservation"
+            ],
+            correct: 0,
+            explanation: "Renewable energy reduces reliance on finite fossil fuels and is environmentally sustainable."
+        }, {
+            id: 290,
+            text: "Why should societies conserve non-renewable resources?",
+            context: "",
+            options: [
+                "Supplies are finite.",
+                "They are unlimited.",
+                "They reproduce naturally.",
+                "They increase biodiversity."
+            ],
+            correct: 0,
+            explanation: "Non-renewable resources exist in limited quantities and will eventually run out if not conserved."
+        }, {
+            id: 291,
+            text: "Meteorologists recorded unusually high rainfall before a flood. Which instrument provided the rainfall measurement?",
+            context: "",
+            options: [
+                "Rain gauge",
+                "Thermometer",
+                "Compass",
+                "Microscope"
+            ],
+            correct: 0,
+            explanation: "A rain gauge is specifically designed to measure the amount of rainfall."
+        }, {
+            id: 292,
+            text: "Why is disaster preparedness important in typhoon-prone regions?",
+            context: "",
+            options: [
+                "Hazards cannot always be prevented.",
+                "Typhoons never occur.",
+                "Preparation increases risks.",
+                "People can control storms."
+            ],
+            correct: 0,
+            explanation: "Since typhoons cannot be prevented, preparation (evacuation plans, supplies) saves lives and reduces damage."
+        }, {
+            id: 293,
+            text: "Which evidence best suggests an approaching typhoon?",
+            context: "",
+            options: [
+                "Weather forecasts showing strong storm development",
+                "Increased recycling",
+                "More tree planting",
+                "Reduced traffic"
+            ],
+            correct: 0,
+            explanation: "Meteorological forecasts provide the most reliable evidence of typhoon formation and trajectory."
+        }, {
+            id: 294,
+            text: "Earthquakes occur because of:",
+            context: "",
+            options: [
+                "Cloud movement",
+                "Tectonic plate movement",
+                "Rainfall",
+                "Photosynthesis"
+            ],
+            correct: 1,
+            explanation: "Earthquakes are caused by the movement and interaction of tectonic plates beneath the Earth's surface."
+        }, {
+            id: 295,
+            text: "If an area experiences repeated flooding, which long-term strategy is best?",
+            context: "",
+            options: [
+                "Improve watershed and forest protection",
+                "Increase deforestation",
+                "Remove vegetation",
+                "Build more dumpsites"
+            ],
+            correct: 0,
+            explanation: "Protecting watersheds and forests reduces runoff and absorbs rainfall, mitigating floods over the long term."
+        }, {
+            id: 296,
+            text: "A municipality requires waste segregation and recycling. Which law primarily supports this effort?",
+            context: "",
+            options: [
+                "RA 8749",
+                "RA 9275",
+                "RA 9003",
+                "None of these"
+            ],
+            correct: 2,
+            explanation: "RA 9003 (Ecological Solid Waste Management Act) mandates waste segregation and recycling in the Philippines."
+        }, {
+            id: 297,
+            text: "A factory releases excessive smoke into the atmosphere. Which law addresses this issue?",
+            context: "",
+            options: [
+                "RA 9003",
+                "RA 8749",
+                "RA 9275",
+                "Earth Day Act"
+            ],
+            correct: 1,
+            explanation: "RA 8749 (Philippine Clean Air Act) regulates air emissions to protect air quality."
+        }, {
+            id: 298,
+            text: "Illegal dumping into rivers is reported. Which law is most directly connected?",
+            context: "",
+            options: [
+                "RA 9275",
+                "RA 8749",
+                "RA 9003",
+                "None"
+            ],
+            correct: 0,
+            explanation: "RA 9275 (Philippine Clean Water Act) addresses water pollution, including illegal dumping into rivers."
+        }, {
+            id: 299,
+            text: "Which environmental action best demonstrates 'Think Globally, Act Locally'?",
+            context: "",
+            options: [
+                "Waiting for other countries to solve environmental issues",
+                "Conducting community tree-planting projects",
+                "Ignoring local waste problems",
+                "Increasing resource consumption"
+            ],
+            correct: 1,
+            explanation: "Local actions like tree-planting contribute to global environmental solutions, embodying the slogan."
+        }, {
+            id: 300,
+            text: "A community must choose ONE project. Which option provides the greatest overall environmental benefit?",
+            context: "Option A: More plastic production\nOption B: Tree planting and waste segregation\nOption C: Open waste burning\nOption D: Increased coal use",
+            options: [
+                "A – More plastic production",
+                "B – Tree planting and waste segregation",
+                "C – Open waste burning",
+                "D – Increased coal use"
+            ],
+            correct: 1,
+            explanation: "Tree planting absorbs CO₂ and waste segregation reduces landfill pollution, offering broad environmental benefits."
+        }, {
+            id: 301,
+            text: "Scientists found that a forest with many plant species recovered faster after a typhoon than a forest with only a few species. What is the best explanation?",
+            context: "",
+            options: [
+                "Greater biodiversity can increase ecosystem resilience.",
+                "Fewer species improve recovery.",
+                "Typhoons only affect forests with many plants.",
+                "Biodiversity has no effect on ecosystems."
+            ],
+            correct: 0,
+            explanation: "High biodiversity provides redundancy; if one species is damaged, others can fulfill ecological roles, aiding recovery."
+        }, {
+            id: 302,
+            text: "A protected marine area contains healthy coral reefs and abundant fish. A nearby unprotected area has damaged reefs and fewer fish. Which conclusion is best supported?",
+            context: "",
+            options: [
+                "Coral reefs support marine biodiversity.",
+                "Fish prefer polluted waters.",
+                "Reefs reduce biodiversity.",
+                "Fish populations are unrelated to habitats."
+            ],
+            correct: 0,
+            explanation: "The contrast shows that healthy reefs support diverse fish populations, confirming their importance."
+        }, {
+            id: 303,
+            text: "Farmers remove all vegetation near a river. After several months, muddy water begins flowing downstream. Which environmental process most likely increased?",
+            context: "",
+            options: [
+                "Recycling",
+                "Soil erosion",
+                "Composting",
+                "Photosynthesis"
+            ],
+            correct: 1,
+            explanation: "Vegetation holds soil. Its removal allows rain to wash soil into rivers, increasing erosion."
+        }, {
+            id: 304,
+            text: "A forest is converted into a large parking area. Which impact is most likely to occur first?",
+            context: "",
+            options: [
+                "Increased habitat loss",
+                "Increased biodiversity",
+                "More oxygen production",
+                "Improved soil stability"
+            ],
+            correct: 0,
+            explanation: "Converting forest to parking removes habitats immediately, causing habitat loss for many species."
+        }, {
+            id: 305,
+            text: "Researchers observed fewer pollinating insects in an area after native plants were removed. How might this affect the ecosystem?",
+            context: "",
+            options: [
+                "Pollination rates may decrease.",
+                "Plant diversity will automatically increase.",
+                "Soil erosion will stop completely.",
+                "Rivers will become cleaner."
+            ],
+            correct: 0,
+            explanation: "Fewer pollinators means less pollination, which can reduce plant reproduction and diversity."
+        }, {
+            id: 306,
+            text: "A watershed supplies drinking water to three towns. One town proposes extensive logging within the watershed. Which concern is most reasonable?",
+            context: "",
+            options: [
+                "Water quality may decline.",
+                "The watershed will increase in size.",
+                "Rainfall will immediately stop.",
+                "Drinking water demand will disappear."
+            ],
+            correct: 0,
+            explanation: "Logging can increase erosion and sediment in water, degrading quality and affecting drinking water."
+        }, {
+            id: 307,
+            text: "Which action would provide the greatest protection for a critically endangered species?",
+            context: "",
+            options: [
+                "Preserving its habitat",
+                "Increasing habitat destruction",
+                "Reducing biodiversity nearby",
+                "Removing food sources"
+            ],
+            correct: 0,
+            explanation: "Protecting the species' habitat is the most effective way to ensure its survival."
+        }, {
+            id: 308,
+            text: "An invasive species begins competing with native animals for food. What is the most likely consequence?",
+            context: "",
+            options: [
+                "Native populations may decline.",
+                "Biodiversity automatically increases.",
+                "Habitat quality improves immediately.",
+                "Ecosystem interactions disappear."
+            ],
+            correct: 0,
+            explanation: "Invasive species outcompete natives for resources, often causing native populations to decline."
+        }, {
+            id: 309,
+            text: "Which project best balances community needs and environmental protection?",
+            context: "",
+            options: [
+                "Sustainable reforestation program",
+                "Permanent forest removal",
+                "Open dumping site expansion",
+                "Uncontrolled mining"
+            ],
+            correct: 0,
+            explanation: "Sustainable reforestation provides resources while protecting the environment for future generations."
+        }, {
+            id: 310,
+            text: "A community plants trees around a watershed. What is the most likely long-term benefit?",
+            context: "",
+            options: [
+                "Improved water resource protection",
+                "Increased air pollution",
+                "Reduced oxygen production",
+                "Increased plastic waste"
+            ],
+            correct: 0,
+            explanation: "Trees filter water, reduce erosion, and regulate flow, protecting the watershed long-term."
+        }, {
+            id: 311,
+            text: "In a grassland ecosystem, disease eliminates most grasses. Which group would likely be affected first?",
+            context: "",
+            options: [
+                "Herbivores",
+                "Decomposers",
+                "Rocks",
+                "Rainfall"
+            ],
+            correct: 0,
+            explanation: "Herbivores depend directly on grasses for food, so they are affected first when grasses die."
+        }, {
+            id: 312,
+            text: "A scientist removes decomposers from a small experimental ecosystem. Which observation is most likely?",
+            context: "",
+            options: [
+                "Dead organic matter accumulates.",
+                "Producers disappear immediately.",
+                "Sunlight decreases.",
+                "Weather patterns change."
+            ],
+            correct: 0,
+            explanation: "Without decomposers, dead matter is not broken down, leading to accumulation."
+        }, {
+            id: 313,
+            text: "Which statement best describes the connection between producers and consumers?",
+            context: "",
+            options: [
+                "Consumers depend directly or indirectly on producers for energy.",
+                "Producers depend on consumers for sunlight.",
+                "Producers consume all consumers.",
+                "Consumers create sunlight."
+            ],
+            correct: 0,
+            explanation: "Producers (plants) create energy that flows through the food chain to consumers."
+        }, {
+            id: 314,
+            text: "A pond becomes polluted, killing many aquatic plants. What is the most likely result?",
+            context: "",
+            options: [
+                "Organisms relying on those plants may decline.",
+                "Biodiversity automatically increases.",
+                "Water quality improves.",
+                "Producers become more abundant."
+            ],
+            correct: 0,
+            explanation: "Aquatic plants are food and habitat for many organisms; their loss affects dependent species."
+        }, {
+            id: 315,
+            text: "Why is the loss of a producer species potentially serious?",
+            context: "",
+            options: [
+                "It can affect many organisms in the food web.",
+                "Producers are not important.",
+                "Consumers produce their own food.",
+                "Decomposers replace producers completely."
+            ],
+            correct: 0,
+            explanation: "Producers form the base of the food web; losing them can cascade through the entire ecosystem."
+        }, {
+            id: 316,
+            text: "Which situation best demonstrates ecosystem interdependence?",
+            context: "",
+            options: [
+                "Decline of one species affects many others.",
+                "Rocks changing color.",
+                "Rainfall occurring naturally.",
+                "Plastic bottles being recycled."
+            ],
+            correct: 0,
+            explanation: "When one species declines and others are affected, it shows how species depend on each other."
+        }, {
+            id: 317,
+            text: "A forest fire destroys much of the vegetation in an area. Which ecosystem component is affected most directly?",
+            context: "",
+            options: [
+                "Producers",
+                "Consumers",
+                "Decomposers",
+                "Minerals"
+            ],
+            correct: 0,
+            explanation: "Vegetation (producers) is destroyed directly by fire, impacting the entire food web."
+        }, {
+            id: 318,
+            text: "An ecosystem contains many species performing similar ecological roles. What advantage might this provide?",
+            context: "",
+            options: [
+                "Increased stability after disturbances",
+                "Elimination of biodiversity",
+                "Faster pollution production",
+                "Reduced resilience"
+            ],
+            correct: 0,
+            explanation: "Functional redundancy means if one species is lost, others can fill its role, increasing ecosystem stability."
+        }, {
+            id: 319,
+            text: "Which factor is most essential for producers to support an ecosystem?",
+            context: "",
+            options: [
+                "Energy from the Sun",
+                "Plastic waste",
+                "Fossil fuels",
+                "Concrete surfaces"
+            ],
+            correct: 0,
+            explanation: "Producers use sunlight for photosynthesis, the foundation of energy in most ecosystems."
+        }, {
+            id: 320,
+            text: "Scientists observe increasing amounts of dead material in a forest. Which question should be investigated first?",
+            context: "",
+            options: [
+                "Has the decomposer population declined?",
+                "Are there more roads nearby?",
+                "Are people recycling?",
+                "Are vehicles increasing?"
+            ],
+            correct: 0,
+            explanation: "Dead material accumulation suggests decomposers are not breaking it down, so their population should be checked."
+        }, {
+            id: 321,
+            text: "A country relies heavily on coal for electricity. Leaders want a more sustainable energy future. Which strategy best supports this goal?",
+            context: "",
+            options: [
+                "Increasing solar and wind energy",
+                "Building additional coal plants",
+                "Increasing fossil fuel dependence",
+                "Eliminating conservation programs"
+            ],
+            correct: 0,
+            explanation: "Solar and wind are renewable and clean, reducing reliance on finite, polluting coal."
+        }, {
+            id: 322,
+            text: "Which community is using resources most sustainably?",
+            context: "",
+            options: [
+                "Community using renewable energy and conservation practices",
+                "Community using only coal",
+                "Community wasting water daily",
+                "Community removing forests without replanting"
+            ],
+            correct: 0,
+            explanation: "Renewable energy + conservation = sustainable resource use that meets needs without compromising the future."
+        }, {
+            id: 323,
+            text: "A town compares two energy plans. Plan A: Solar Panels. Plan B: Coal Plant. Which plan is more likely to reduce future resource shortages?",
+            context: "",
+            options: [
+                "Plan A – Solar Panels",
+                "Plan B – Coal Plant",
+                "Both equally",
+                "Neither"
+            ],
+            correct: 0,
+            explanation: "Solar energy is renewable and abundant, reducing future resource shortages compared to finite coal."
+        }, {
+            id: 324,
+            text: "Why is conserving oil important?",
+            context: "",
+            options: [
+                "It is non-renewable.",
+                "It is replaced every day.",
+                "It grows naturally every year.",
+                "It is unlimited."
+            ],
+            correct: 0,
+            explanation: "Oil is a finite resource that takes millions of years to form, so conservation is essential."
+        }, {
+            id: 325,
+            text: "A city wants to lower both greenhouse gas emissions and dependence on limited resources. Which action best accomplishes both goals?",
+            context: "",
+            options: [
+                "Expanding renewable energy use",
+                "Burning more coal",
+                "Increasing oil consumption",
+                "Expanding fossil fuel extraction"
+            ],
+            correct: 0,
+            explanation: "Renewable energy reduces emissions and reliance on finite fossil fuels simultaneously."
+        }, {
+            id: 326,
+            text: "Which resource would remain available longest if managed properly?",
+            context: "",
+            options: [
+                "Wind",
+                "Oil",
+                "Coal",
+                "Natural Gas"
+            ],
+            correct: 0,
+            explanation: "Wind is renewable and will not run out with proper management, unlike fossil fuels."
+        }, {
+            id: 327,
+            text: "Which decision demonstrates responsible stewardship of non-renewable resources?",
+            context: "",
+            options: [
+                "Using them efficiently and conserving supplies",
+                "Wasting resources intentionally",
+                "Increasing unnecessary consumption",
+                "Ignoring future needs"
+            ],
+            correct: 0,
+            explanation: "Efficient use and conservation ensure non-renewable resources last as long as possible."
+        }, {
+            id: 328,
+            text: "Why are renewable resources important for future generations?",
+            context: "",
+            options: [
+                "They can be replenished naturally.",
+                "They never require management.",
+                "They create unlimited products instantly.",
+                "They eliminate all environmental problems."
+            ],
+            correct: 0,
+            explanation: "Renewable resources are naturally replenished, ensuring they remain available for future use."
+        }, {
+            id: 329,
+            text: "A region experiences rising energy demand. Which policy is most sustainable?",
+            context: "",
+            options: [
+                "Investment in renewable energy projects",
+                "Dependence entirely on coal",
+                "Increasing wasteful consumption",
+                "Eliminating efficiency programs"
+            ],
+            correct: 0,
+            explanation: "Investing in renewables meets demand sustainably without depleting resources or polluting heavily."
+        }, {
+            id: 330,
+            text: "Students create an energy conservation campaign. Which message is most scientifically sound?",
+            context: "",
+            options: [
+                "Use resources efficiently to reduce environmental impact.",
+                "Resources are unlimited.",
+                "Conservation is unnecessary.",
+                "Increased waste improves sustainability."
+            ],
+            correct: 0,
+            explanation: "Efficient resource use reduces environmental impact, aligning with scientific principles of sustainability."
+        }, {
+            id: 331,
+            text: "Weather data show increasing rainfall intensity over several years. Which community action is most appropriate?",
+            context: "",
+            options: [
+                "Improve flood preparedness measures",
+                "Remove drainage systems",
+                "Build in flood-prone areas only",
+                "Ignore weather information"
+            ],
+            correct: 0,
+            explanation: "Increasing rainfall intensity raises flood risk, so improving preparedness is the logical response."
+        }, {
+            id: 332,
+            text: "A school receives a typhoon warning three days in advance. What is the best use of this information?",
+            context: "",
+            options: [
+                "Prepare emergency plans and supplies",
+                "Ignore the warning completely",
+                "Increase outdoor activities",
+                "Delay preparations until after the storm"
+            ],
+            correct: 0,
+            explanation: "Advance warning allows preparation that can save lives and reduce damage."
+        }, {
+            id: 333,
+            text: "Which observation would most likely be recorded using a thermometer?",
+            context: "",
+            options: [
+                "Daily temperature changes",
+                "Amount of rainfall",
+                "Tectonic plate movement",
+                "Wind direction only"
+            ],
+            correct: 0,
+            explanation: "A thermometer measures temperature, making it the tool for recording daily temperature changes."
+        }, {
+            id: 334,
+            text: "Why do scientists monitor weather patterns?",
+            context: "",
+            options: [
+                "To help predict hazards and improve preparedness",
+                "To control the weather",
+                "To eliminate typhoons",
+                "To stop earthquakes"
+            ],
+            correct: 0,
+            explanation: "Weather monitoring provides data for forecasting hazards, enabling communities to prepare."
+        }, {
+            id: 335,
+            text: "Which factor makes earthquake preparedness important?",
+            context: "",
+            options: [
+                "Earthquakes often occur without warning.",
+                "Earthquakes can be completely prevented.",
+                "Earthquakes only happen in uninhabited areas.",
+                "Earthquakes never affect communities."
+            ],
+            correct: 0,
+            explanation: "Because earthquakes strike suddenly, preparation is essential to protect lives and property."
+        }, {
+            id: 336,
+            text: "Which community is likely to experience the least disaster risk?",
+            context: "",
+            options: [
+                "Community that prepares for hazards and protects ecosystems",
+                "Community that ignores warnings",
+                "Community removing protective vegetation",
+                "Community dumping waste into rivers"
+            ],
+            correct: 0,
+            explanation: "Preparation and ecosystem protection reduce vulnerability, lowering disaster risk."
+        }, {
+            id: 337,
+            text: "A weather station reports unusually heavy rainfall. Which instrument most likely provided the measurement?",
+            context: "",
+            options: [
+                "Rain gauge",
+                "Microscope",
+                "Telescope",
+                "Thermometer"
+            ],
+            correct: 0,
+            explanation: "A rain gauge is specifically designed to measure rainfall amounts."
+        }, {
+            id: 338,
+            text: "Which environmental feature can help reduce storm damage along coastlines?",
+            context: "",
+            options: [
+                "Mangroves",
+                "Parking lots",
+                "Open dumpsites",
+                "Coal stockpiles"
+            ],
+            correct: 0,
+            explanation: "Mangroves act as natural barriers, absorbing storm surges and reducing coastal damage."
+        }, {
+            id: 339,
+            text: "Which action best combines disaster risk reduction and environmental conservation?",
+            context: "",
+            options: [
+                "Restoring mangrove forests",
+                "Increasing coastal deforestation",
+                "Expanding waste dumping",
+                "Removing vegetation"
+            ],
+            correct: 0,
+            explanation: "Mangrove restoration protects coastlines (risk reduction) and supports biodiversity (conservation)."
+        }, {
+            id: 340,
+            text: "Why should communities use scientific data when preparing for disasters?",
+            context: "",
+            options: [
+                "Evidence improves decision-making.",
+                "Data have no practical value.",
+                "Evidence increases risks.",
+                "Data prevent all hazards."
+            ],
+            correct: 0,
+            explanation: "Scientific data provides reliable evidence for planning, making decisions more effective."
+        }, {
+            id: 341,
+            text: "A school introduces labeled bins for biodegradable, recyclable, and residual waste. Which law most directly supports this practice?",
+            context: "",
+            options: [
+                "RA 9003",
+                "RA 8749",
+                "RA 9275",
+                "None"
+            ],
+            correct: 0,
+            explanation: "RA 9003 (Ecological Solid Waste Management Act) mandates waste segregation at the source."
+        }, {
+            id: 342,
+            text: "Air quality monitoring reveals rising pollution from vehicle emissions. Which law is most relevant?",
+            context: "",
+            options: [
+                "RA 8749",
+                "RA 9003",
+                "RA 9275",
+                "None"
+            ],
+            correct: 0,
+            explanation: "RA 8749 (Philippine Clean Air Act) regulates air pollution from vehicles and other sources."
+        }, {
+            id: 343,
+            text: "A company is penalized for releasing untreated wastewater into a river. Which law applies?",
+            context: "",
+            options: [
+                "RA 9275",
+                "RA 9003",
+                "RA 8749",
+                "None"
+            ],
+            correct: 0,
+            explanation: "RA 9275 (Philippine Clean Water Act) prohibits discharge of untreated wastewater into water bodies."
+        }, {
+            id: 344,
+            text: "Which situation demonstrates compliance with all three laws?",
+            context: "",
+            options: [
+                "Waste segregation, clean air practices, and wastewater treatment",
+                "Open burning and river dumping",
+                "Mixed waste disposal and smoke emissions",
+                "Illegal dumping and pollution"
+            ],
+            correct: 0,
+            explanation: "Following segregation (RA 9003), clean air (RA 8749), and water treatment (RA 9275) shows full compliance."
+        }, {
+            id: 345,
+            text: "A city has funds for only one environmental project. Which project would likely provide the widest environmental benefits?",
+            context: "",
+            options: [
+                "Tree planting combined with waste segregation",
+                "Construction of additional dumpsites",
+                "Increased fossil fuel use",
+                "Open waste burning"
+            ],
+            correct: 0,
+            explanation: "Tree planting + waste segregation addresses climate, biodiversity, and pollution all at once."
+        }, {
+            id: 346,
+            text: "Which proposal best reflects sustainable development?",
+            context: "",
+            options: [
+                "Meeting present needs while protecting resources for the future",
+                "Using all available resources immediately",
+                "Ignoring environmental impacts",
+                "Maximizing waste production"
+            ],
+            correct: 0,
+            explanation: "Sustainable development balances current needs with long-term resource protection."
+        }, {
+            id: 347,
+            text: "A mayor must choose between preserving a watershed and allowing uncontrolled development. Which consideration is most important?",
+            context: "",
+            options: [
+                "Long-term water security for communities",
+                "Short-term profits only",
+                "Increased pollution levels",
+                "Reduced conservation efforts"
+            ],
+            correct: 0,
+            explanation: "Water security is essential for community survival and should take priority over short-term gain."
+        }, {
+            id: 348,
+            text: "Which student project best demonstrates 'Think Globally, Act Locally'?",
+            context: "",
+            options: [
+                "Organizing a community recycling and tree-planting drive",
+                "Ignoring local environmental issues",
+                "Waiting for foreign governments to act",
+                "Increasing waste production"
+            ],
+            correct: 0,
+            explanation: "Local action (recycling, tree-planting) contributes to global environmental solutions."
+        }, {
+            id: 349,
+            text: "Which environmental problem is most effectively addressed through cooperation among citizens, schools, businesses, and governments?",
+            context: "",
+            options: [
+                "Pollution and resource conservation",
+                "Weather measurement only",
+                "Earth's rotation",
+                "Ocean tides"
+            ],
+            correct: 0,
+            explanation: "Pollution and conservation require collective action from all sectors of society."
+        }, {
+            id: 350,
+            text: "A community successfully reduces waste, protects forests, conserves water, and promotes renewable energy. Which statement best describes the outcome?",
+            context: "",
+            options: [
+                "The community is applying a comprehensive sustainability approach.",
+                "The community is increasing environmental risks.",
+                "The community is reducing biodiversity intentionally.",
+                "The community is ignoring conservation principles."
+            ],
+            correct: 0,
+            explanation: "The combination of actions shows a holistic, comprehensive approach to sustainability."
+        }, {
+            id: 351,
+            text: "Two communities have similar populations. Community A uses coal as main energy source. Community B uses solar. Which community is likely to contribute less to greenhouse gas emissions?",
+            context: "",
+            options: [
+                "Community A – Coal",
+                "Community B – Solar",
+                "Both equally",
+                "Neither"
+            ],
+            correct: 1,
+            explanation: "Solar energy produces no greenhouse gases, while coal combustion releases significant CO₂."
+        }, {
+            id: 352,
+            text: "A city reduces fossil fuel use by 50% but cuts down many trees for development. Why might greenhouse gas levels still remain a concern?",
+            context: "",
+            options: [
+                "Fewer trees are available to absorb carbon dioxide.",
+                "Trees produce excessive greenhouse gases.",
+                "Development eliminates oxygen permanently.",
+                "Carbon dioxide disappears naturally."
+            ],
+            correct: 0,
+            explanation: "Trees absorb CO₂; cutting them reduces carbon absorption, offsetting emission reductions."
+        }, {
+            id: 353,
+            text: "Which strategy would most effectively address both climate change and biodiversity loss?",
+            context: "",
+            options: [
+                "Reforestation of degraded areas",
+                "Increased coal extraction",
+                "Expansion of landfills",
+                "Increased plastic production"
+            ],
+            correct: 0,
+            explanation: "Reforestation absorbs CO₂ (climate) and creates habitats (biodiversity), addressing both issues."
+        }, {
+            id: 354,
+            text: "Scientists observe rising sea levels along coastlines. Which chain of events best explains this observation?",
+            context: "",
+            options: [
+                "Increased greenhouse gases → global warming → rising sea levels",
+                "More recycling → rising sea levels",
+                "More composting → global warming",
+                "Increased biodiversity → sea level rise"
+            ],
+            correct: 0,
+            explanation: "Greenhouse gases cause global warming, which melts ice and expands water, raising sea levels."
+        }, {
+            id: 355,
+            text: "Why are communities encouraged to reduce energy waste?",
+            context: "",
+            options: [
+                "It can lower demand for fossil fuel use.",
+                "It increases pollution.",
+                "It removes renewable resources.",
+                "It increases greenhouse gas emissions."
+            ],
+            correct: 0,
+            explanation: "Reducing energy waste lowers fossil fuel demand, cutting emissions and conserving resources."
+        }, {
+            id: 356,
+            text: "A school can fund only one project. A) Plant 1,000 native trees B) Increase disposable plastic use C) Expand open burning areas D) Remove green spaces. Which project is most environmentally beneficial?",
+            context: "",
+            options: [
+                "A – Plant 1,000 native trees",
+                "B – Increase disposable plastic use",
+                "C – Expand open burning areas",
+                "D – Remove green spaces"
+            ],
+            correct: 0,
+            explanation: "Planting native trees provides climate, biodiversity, and water benefits, far outweighing the others."
+        }, {
+            id: 357,
+            text: "Which observation would provide the strongest evidence that tree planting helps climate mitigation?",
+            context: "",
+            options: [
+                "Decreased atmospheric CO₂ concentrations over time",
+                "Increased plastic waste",
+                "Increased landfill size",
+                "Reduced recycling rates"
+            ],
+            correct: 0,
+            explanation: "A measurable decrease in CO₂ levels directly indicates that tree planting is absorbing carbon."
+        }, {
+            id: 358,
+            text: "Why is carbon dioxide often discussed in climate-change studies?",
+            context: "",
+            options: [
+                "It is a major greenhouse gas.",
+                "It creates earthquakes.",
+                "It measures rainfall.",
+                "It causes biodiversity directly."
+            ],
+            correct: 0,
+            explanation: "CO₂ is the primary greenhouse gas driving global warming, making it central to climate studies."
+        }, {
+            id: 359,
+            text: "Which action would likely have the greatest impact on reducing emissions in a large city?",
+            context: "",
+            options: [
+                "Improving public transportation systems",
+                "Increasing traffic congestion",
+                "Removing cycling lanes",
+                "Encouraging unnecessary travel"
+            ],
+            correct: 0,
+            explanation: "Better public transport reduces private vehicle use, significantly cutting city emissions."
+        }, {
+            id: 360,
+            text: "Which statement best reflects sustainable climate action?",
+            context: "",
+            options: [
+                "Prevent emissions while increasing natural carbon absorption.",
+                "Focus only on plastic waste.",
+                "Ignore forests and energy sources.",
+                "Increase fossil fuel use."
+            ],
+            correct: 0,
+            explanation: "Sustainable climate action balances emission cuts with natural carbon removal (e.g., forests)."
+        }, {
+            id: 361,
+            text: "A school audit shows weekly waste: Food scraps: 40 kg, Plastics: 30 kg, Paper: 20 kg. Which strategy diverts the greatest amount from landfills?",
+            context: "",
+            options: [
+                "Compost food scraps and recycle paper.",
+                "Burn everything.",
+                "Mix all waste together.",
+                "Bury all waste."
+            ],
+            correct: 0,
+            explanation: "Composting 40 kg and recycling 20 kg diverts 60 kg total, the largest amount."
+        }, {
+            id: 362,
+            text: "Why is 'Refuse' considered the first step in waste reduction?",
+            context: "",
+            options: [
+                "Waste is prevented before it is created.",
+                "Recycling becomes impossible.",
+                "Composting becomes faster.",
+                "More products are purchased."
+            ],
+            correct: 0,
+            explanation: "Refusing avoids waste generation entirely, which is the most effective waste reduction strategy."
+        }, {
+            id: 363,
+            text: "A family switches from disposable shopping bags to reusable bags. Which environmental impact is most likely?",
+            context: "",
+            options: [
+                "Reduced solid waste generation",
+                "Increased landfill use",
+                "Increased plastic consumption",
+                "More pollution"
+            ],
+            correct: 0,
+            explanation: "Reusable bags eliminate single-use plastic waste, reducing solid waste generation."
+        }, {
+            id: 364,
+            text: "Which community practice best demonstrates all five Rs?",
+            context: "",
+            options: [
+                "Refusing, reducing, reusing, recycling, and composting materials",
+                "Burning waste daily",
+                "Mixing all trash together",
+                "Expanding dumpsites"
+            ],
+            correct: 0,
+            explanation: "The 5Rs (Refuse, Reduce, Reuse, Recycle, Rot/Compost) are all shown in this comprehensive practice."
+        }, {
+            id: 365,
+            text: "Why is segregation important before waste treatment?",
+            context: "",
+            options: [
+                "Different wastes require different management methods.",
+                "It increases pollution.",
+                "It prevents recycling.",
+                "It removes composting opportunities."
+            ],
+            correct: 0,
+            explanation: "Segregation ensures each type of waste is treated appropriately (recycling, composting, disposal)."
+        }, {
+            id: 366,
+            text: "Which school policy would most reduce paper consumption?",
+            context: "",
+            options: [
+                "Digital submissions whenever possible",
+                "Mandatory duplicate printing",
+                "Single-sided printing only",
+                "Daily unnecessary photocopying"
+            ],
+            correct: 0,
+            explanation: "Digital submissions eliminate paper use entirely, reducing consumption the most."
+        }, {
+            id: 367,
+            text: "A community recycles aluminum cans. What environmental benefit is most likely?",
+            context: "",
+            options: [
+                "Reduced need for raw materials",
+                "Increased landfill growth",
+                "Increased waste production",
+                "Decreased conservation"
+            ],
+            correct: 0,
+            explanation: "Recycling aluminum reduces the need for mining new bauxite, conserving raw materials."
+        }, {
+            id: 368,
+            text: "Which action addresses waste problems at the source?",
+            context: "",
+            options: [
+                "Refusing single-use items",
+                "Expanding landfills",
+                "Burning plastics",
+                "Dumping waste in rivers"
+            ],
+            correct: 0,
+            explanation: "Refusing single-use items prevents waste from being created, addressing the problem at the source."
+        }, {
+            id: 369,
+            text: "Which household produces the least waste?",
+            context: "",
+            options: [
+                "One using durable reusable products",
+                "One buying disposable products daily",
+                "One throwing recyclable materials away",
+                "One refusing segregation"
+            ],
+            correct: 0,
+            explanation: "Durable reusable products generate minimal waste compared to disposables."
+        }, {
+            id: 370,
+            text: "Which proposal is most consistent with sustainable resource use?",
+            context: "",
+            options: [
+                "Minimize waste before disposal becomes necessary.",
+                "Build larger dumpsites only.",
+                "Increase product waste.",
+                "Ignore conservation."
+            ],
+            correct: 0,
+            explanation: "Waste minimization is a core principle of sustainability, reducing the need for disposal."
+        }, {
+            id: 371,
+            text: "A lake receives untreated wastewater from nearby establishments. Which environmental effect is most likely?",
+            context: "",
+            options: [
+                "Decline in water quality",
+                "Increased biodiversity automatically",
+                "Improved drinking water safety",
+                "Elimination of pollution"
+            ],
+            correct: 0,
+            explanation: "Untreated wastewater introduces pollutants that degrade water quality, harming aquatic life."
+        }, {
+            id: 372,
+            text: "Which strategy would likely improve river health most effectively?",
+            context: "",
+            options: [
+                "Preventing waste from entering waterways",
+                "Increasing dumping activities",
+                "Removing vegetation near rivers",
+                "Adding more garbage bins inside rivers"
+            ],
+            correct: 0,
+            explanation: "Preventing pollution at the source is the most effective way to maintain river health."
+        }, {
+            id: 373,
+            text: "Why are vehicle emissions often regulated?",
+            context: "",
+            options: [
+                "They contribute significantly to air pollution.",
+                "They improve air quality.",
+                "They increase oxygen concentration.",
+                "They reduce greenhouse gases."
+            ],
+            correct: 0,
+            explanation: "Vehicle emissions are a major source of air pollutants, so regulations aim to reduce them."
+        }, {
+            id: 374,
+            text: "Residents near an industrial zone report breathing difficulties. Which environmental factor should investigators examine first?",
+            context: "",
+            options: [
+                "Air quality",
+                "Rainfall",
+                "Biodiversity counts",
+                "Forest cover only"
+            ],
+            correct: 0,
+            explanation: "Breathing difficulties are directly linked to air quality, so air pollution should be checked first."
+        }, {
+            id: 375,
+            text: "Which measure would best reduce noise pollution near a school?",
+            context: "",
+            options: [
+                "Limiting excessive loud activities nearby",
+                "Increasing vehicle horns",
+                "Adding loudspeakers everywhere",
+                "Extending construction hours"
+            ],
+            correct: 0,
+            explanation: "Limiting loud activities directly reduces noise levels, protecting students' hearing and focus."
+        }, {
+            id: 376,
+            text: "Which situation demonstrates successful pollution prevention?",
+            context: "",
+            options: [
+                "Waste is properly managed before entering the environment.",
+                "Pollution is cleaned only after damage occurs.",
+                "Rivers are used as waste channels.",
+                "Open burning increases."
+            ],
+            correct: 0,
+            explanation: "Preventing pollution at the source is more effective than cleaning it up after damage."
+        }, {
+            id: 377,
+            text: "Which environmental problem affects both ecosystems and human health?",
+            context: "",
+            options: [
+                "Air pollution",
+                "Reforestation",
+                "Biodiversity conservation",
+                "Composting"
+            ],
+            correct: 0,
+            explanation: "Air pollution harms ecosystems (acid rain) and human health (respiratory diseases)."
+        }, {
+            id: 378,
+            text: "Why is preventing pollution often better than cleaning it later?",
+            context: "",
+            options: [
+                "Prevention can reduce environmental damage before it occurs.",
+                "Cleanup is always easier.",
+                "Pollution has no consequences.",
+                "Prevention increases waste."
+            ],
+            correct: 0,
+            explanation: "Prevention stops damage from occurring, which is more effective than post-damage cleanup."
+        }, {
+            id: 379,
+            text: "Which policy would most improve urban environmental quality?",
+            context: "",
+            options: [
+                "Cleaner transportation systems",
+                "Increased fossil fuel dependence",
+                "Expansion of open dumpsites",
+                "More uncontrolled emissions"
+            ],
+            correct: 0,
+            explanation: "Cleaner transport reduces air pollution and greenhouse gas emissions, improving urban quality."
+        }, {
+            id: 380,
+            text: "Which action contributes simultaneously to cleaner air and climate protection?",
+            context: "",
+            options: [
+                "Reducing fossil fuel combustion",
+                "Burning garbage",
+                "Removing green spaces",
+                "Increasing vehicle use"
+            ],
+            correct: 0,
+            explanation: "Reducing fossil fuel combustion cuts air pollutants and CO₂ emissions, helping both air quality and climate."
+        }, {
+            id: 381,
+            text: "Why are ecosystems with higher biodiversity often more stable?",
+            context: "",
+            options: [
+                "Multiple species can support ecosystem functions.",
+                "Fewer species increase stability.",
+                "Biodiversity causes pollution.",
+                "Biodiversity removes energy sources."
+            ],
+            correct: 0,
+            explanation: "Biodiversity provides functional redundancy, meaning if one species falters, others can maintain ecosystem functions."
+        }, {
+            id: 382,
+            text: "A forest contains many species of plants and animals. What is the strongest reason for conserving it?",
+            context: "",
+            options: [
+                "It supports biodiversity and ecosystem services.",
+                "It prevents all disasters.",
+                "It eliminates weather changes.",
+                "It produces fossil fuels."
+            ],
+            correct: 0,
+            explanation: "Forests provide habitat, clean water, climate regulation, and other essential ecosystem services."
+        }, {
+            id: 383,
+            text: "Which consequence is most closely linked to habitat destruction?",
+            context: "",
+            options: [
+                "Reduced biodiversity",
+                "Increased wildlife populations",
+                "Increased ecosystem stability",
+                "Improved habitats"
+            ],
+            correct: 0,
+            explanation: "Habitat destruction directly reduces biodiversity by eliminating species' homes."
+        }, {
+            id: 384,
+            text: "Why are coral reefs sometimes called the 'rainforests of the sea'?",
+            context: "",
+            options: [
+                "They support many different species.",
+                "They create storms.",
+                "They produce coal.",
+                "They increase pollution."
+            ],
+            correct: 0,
+            explanation: "Like rainforests, coral reefs are incredibly diverse ecosystems that support a vast array of species."
+        }, {
+            id: 385,
+            text: "A logging company removes trees without replanting. Which long-term effect is most likely?",
+            context: "",
+            options: [
+                "Increased habitat loss",
+                "Improved biodiversity",
+                "Less soil erosion",
+                "Increased ecosystem stability"
+            ],
+            correct: 0,
+            explanation: "Clear-cutting without replanting destroys habitats and prevents forest regeneration."
+        }, {
+            id: 386,
+            text: "Which action best demonstrates environmental stewardship?",
+            context: "",
+            options: [
+                "Protecting habitats while meeting human needs",
+                "Ignoring ecosystem impacts",
+                "Removing endangered species habitats",
+                "Promoting pollution"
+            ],
+            correct: 0,
+            explanation: "Stewardship means responsibly managing resources and protecting ecosystems for future generations."
+        }, {
+            id: 387,
+            text: "A population of pollinators decreases sharply. Which result is most likely?",
+            context: "",
+            options: [
+                "Plant reproduction may decline.",
+                "Forests will grow faster automatically.",
+                "Ecosystems become unaffected.",
+                "Water pollution disappears."
+            ],
+            correct: 0,
+            explanation: "Pollinators are essential for plant reproduction; their decline would reduce plant populations."
+        }, {
+            id: 388,
+            text: "Which ecosystem service provided by forests benefits nearby communities?",
+            context: "",
+            options: [
+                "Flood reduction and soil protection",
+                "Plastic production",
+                "Air pollution increase",
+                "Waste generation"
+            ],
+            correct: 0,
+            explanation: "Forests reduce flooding and prevent soil erosion, directly benefiting communities."
+        }, {
+            id: 389,
+            text: "Why is protecting endangered species important?",
+            context: "",
+            options: [
+                "Each species contributes to biodiversity.",
+                "Species have no environmental role.",
+                "Extinction improves ecosystems.",
+                "Biodiversity is unnecessary."
+            ],
+            correct: 0,
+            explanation: "Every species plays a unique role in its ecosystem, contributing to overall biodiversity and health."
+        }, {
+            id: 390,
+            text: "Which policy would best support biodiversity conservation?",
+            context: "",
+            options: [
+                "Expanding protected habitats",
+                "Encouraging habitat destruction",
+                "Increasing pollution levels",
+                "Removing conservation programs"
+            ],
+            correct: 0,
+            explanation: "Protected habitats provide safe spaces for species, supporting biodiversity conservation."
+        }, {
+            id: 391,
+            text: "A coastal community restores mangrove forests. Which benefit is most likely?",
+            context: "",
+            options: [
+                "Greater coastal protection during storms",
+                "Increased pollution",
+                "Reduced biodiversity",
+                "Increased erosion"
+            ],
+            correct: 0,
+            explanation: "Mangroves act as natural storm barriers, protecting coastlines from surges and erosion."
+        }, {
+            id: 392,
+            text: "Which action would simultaneously benefit biodiversity, air quality, and climate?",
+            context: "",
+            options: [
+                "Large-scale tree planting using native species",
+                "Increased fossil fuel consumption",
+                "Open waste burning",
+                "Expansion of landfills"
+            ],
+            correct: 0,
+            explanation: "Native tree planting provides habitat (biodiversity), absorbs CO₂ (climate), and filters air."
+        }, {
+            id: 393,
+            text: "A city experiences both flooding and water shortages. Which strategy could help address both issues?",
+            context: "",
+            options: [
+                "Protecting watersheds and forests",
+                "Removing vegetation",
+                "Covering streams with concrete only",
+                "Increasing deforestation"
+            ],
+            correct: 0,
+            explanation: "Watersheds and forests regulate water flow, reducing floods and maintaining supply during droughts."
+        }, {
+            id: 394,
+            text: "Which proposal offers the greatest long-term environmental benefit?",
+            context: "",
+            options: [
+                "Renewable energy plus conservation programs",
+                "Dependence on finite resources only",
+                "More waste production",
+                "Increased pollution"
+            ],
+            correct: 0,
+            explanation: "Renewable energy and conservation address multiple environmental issues sustainably."
+        }, {
+            id: 395,
+            text: "Why should environmental decisions consider future generations?",
+            context: "",
+            options: [
+                "Resources and ecosystems must remain available over time.",
+                "Future conditions do not matter.",
+                "Sustainability is unnecessary.",
+                "Resource depletion has no consequences."
+            ],
+            correct: 0,
+            explanation: "Sustainability ensures that future generations have access to the resources and ecosystems they need."
+        }, {
+            id: 396,
+            text: "Which scenario best reflects sustainable development?",
+            context: "",
+            options: [
+                "Economic growth with environmental protection",
+                "Economic growth regardless of environmental damage",
+                "Resource depletion without planning",
+                "Increased pollution for short-term gain"
+            ],
+            correct: 0,
+            explanation: "Sustainable development balances economic progress with environmental stewardship."
+        }, {
+            id: 397,
+            text: "A municipality is deciding between protecting a watershed or converting it to industrial land. Which factor should carry the greatest weight?",
+            context: "",
+            options: [
+                "Long-term water security",
+                "Short-term convenience only",
+                "Increased pollution opportunities",
+                "Reduced conservation"
+            ],
+            correct: 0,
+            explanation: "Water security is essential for community survival and should be the top priority."
+        }, {
+            id: 398,
+            text: "Which environmental challenge requires cooperation among governments, communities, and individuals?",
+            context: "",
+            options: [
+                "Climate change",
+                "Reading a thermometer",
+                "Measuring rainfall only",
+                "Sorting one notebook"
+            ],
+            correct: 0,
+            explanation: "Climate change is a global issue that requires coordinated action at all levels."
+        }, {
+            id: 399,
+            text: "Which environmental indicator best suggests a healthy ecosystem?",
+            context: "",
+            options: [
+                "High biodiversity and balanced ecological interactions",
+                "Constant habitat destruction",
+                "Heavy pollution",
+                "Declining species populations"
+            ],
+            correct: 0,
+            explanation: "High biodiversity and balanced interactions indicate a functioning, healthy ecosystem."
+        }, {
+            id: 400,
+            text: "A community reduces waste, conserves water, protects forests, promotes renewable energy, and safeguards biodiversity. What conclusion is most reasonable?",
+            context: "",
+            options: [
+                "The community is applying multiple principles of sustainability successfully.",
+                "The community is increasing environmental risks.",
+                "The community is reducing ecosystem health intentionally.",
+                "The community is ignoring environmental responsibilities."
+            ],
+            correct: 0,
+            explanation: "The combination of actions demonstrates a comprehensive and successful sustainability approach."
+        }, {
+            id: 401,
+            text: "A municipality strictly implements waste segregation, recycling centers, and composting facilities. After five years, landfill waste decreases significantly. Which conclusion is best supported?",
+            context: "",
+            options: [
+                "Proper implementation of waste-management policies can reduce landfill dependence.",
+                "Recycling increases landfill waste.",
+                "Composting creates more garbage.",
+                "Segregation has no measurable effect."
+            ],
+            correct: 0,
+            explanation: "The decrease in landfill waste shows that segregation, recycling, and composting are effective."
+        }, {
+            id: 402,
+            text: "A factory installs air filters to reduce smoke emissions. Which environmental goal is being addressed?",
+            context: "",
+            options: [
+                "Cleaner air quality",
+                "Increased water supply",
+                "Biodiversity reduction",
+                "Increased landfill capacity"
+            ],
+            correct: 0,
+            explanation: "Air filters reduce pollutants in smoke, directly improving air quality."
+        }, {
+            id: 403,
+            text: "Why are environmental laws important for sustainable development?",
+            context: "",
+            options: [
+                "They help balance human activities and environmental protection.",
+                "They prevent communities from developing.",
+                "They eliminate all environmental problems instantly.",
+                "They focus only on wildlife."
+            ],
+            correct: 0,
+            explanation: "Environmental laws provide a framework for balancing development with protection."
+        }, {
+            id: 404,
+            text: "A company follows RA 9003, RA 8749, and RA 9275. Which activity best demonstrates compliance?",
+            context: "",
+            options: [
+                "Segregating waste, reducing air pollution, and treating wastewater",
+                "Dumping waste into rivers",
+                "Burning garbage openly",
+                "Removing protected forests"
+            ],
+            correct: 0,
+            explanation: "Compliance means following waste, air, and water regulations simultaneously."
+        }, {
+            id: 405,
+            text: "Which community project would most effectively support the goals of multiple environmental laws?",
+            context: "",
+            options: [
+                "Integrated waste management and pollution prevention program",
+                "Expansion of open dumpsites",
+                "Increased fossil fuel dependence",
+                "Removal of recycling facilities"
+            ],
+            correct: 0,
+            explanation: "An integrated program addresses waste, air, and water issues, aligning with multiple laws."
+        }, {
+            id: 406,
+            text: "Scientists collected data: 2020 forest cover 70%, 2025 60%, 2030 50%. Which prediction is most reasonable if the trend continues?",
+            context: "",
+            options: [
+                "Habitat loss may increase.",
+                "Biodiversity will automatically increase.",
+                "Flooding risks will disappear.",
+                "Soil erosion will stop."
+            ],
+            correct: 0,
+            explanation: "Declining forest cover means habitats are being lost, threatening biodiversity."
+        }, {
+            id: 407,
+            text: "A town recorded annual rainfall and flood events. 2022: 2 floods, 2023: 4, 2024: 6. What should local leaders investigate first?",
+            context: "",
+            options: [
+                "Whether watershed and forest conditions have changed",
+                "Whether recycling increased",
+                "Whether more schools were built",
+                "Whether paper use decreased"
+            ],
+            correct: 0,
+            explanation: "Increasing floods often relate to watershed and forest degradation, so these should be investigated."
+        }, {
+            id: 408,
+            text: "Students compared two rivers. River A: clear water, many fish. River B: visible garbage, few fish. Which conclusion is most supported?",
+            context: "",
+            options: [
+                "Water quality affects aquatic life.",
+                "Fish prefer polluted rivers.",
+                "Garbage benefits biodiversity.",
+                "Fish populations are unrelated to water quality."
+            ],
+            correct: 0,
+            explanation: "The clear river with fewer fish supports the conclusion that water quality affects aquatic life."
+        }, {
+            id: 409,
+            text: "A city reduced vehicle traffic and measured air quality after three years. Which result would best indicate success?",
+            context: "",
+            options: [
+                "Lower air pollution levels",
+                "Increased smoke emissions",
+                "More respiratory problems",
+                "Reduced oxygen levels"
+            ],
+            correct: 0,
+            explanation: "Lower pollution levels directly indicate that traffic reduction improved air quality."
+        }, {
+            id: 410,
+            text: "Data show a community increased its recycling rate from 20% to 80%. Which outcome is most likely?",
+            context: "",
+            options: [
+                "Less waste enters landfills.",
+                "More waste enters rivers.",
+                "Landfill use increases.",
+                "Resource conservation decreases."
+            ],
+            correct: 0,
+            explanation: "Higher recycling rates divert waste from landfills, reducing landfill use."
+        }, {
+            id: 411,
+            text: "A community has funds for only one project. A) Reforestation of degraded land B) Expansion of a coal facility C) Larger open dumpsite D) Increased plastic production. Which project provides the greatest long-term environmental benefit?",
+            context: "",
+            options: [
+                "A – Reforestation of degraded land",
+                "B – Expansion of a coal facility",
+                "C – Larger open dumpsite",
+                "D – Increased plastic production"
+            ],
+            correct: 0,
+            explanation: "Reforestation restores ecosystems, absorbs CO₂, and provides long-term environmental benefits."
+        }, {
+            id: 412,
+            text: "Which environmental decision prioritizes prevention rather than repair?",
+            context: "",
+            options: [
+                "Reducing pollution before it enters rivers",
+                "Cleaning rivers after severe contamination",
+                "Restocking fish after habitat destruction",
+                "Repairing flood damage after disasters"
+            ],
+            correct: 0,
+            explanation: "Preventing pollution before it occurs stops environmental damage at the source."
+        }, {
+            id: 413,
+            text: "A region experiences declining freshwater supplies. Which strategy is most sustainable?",
+            context: "",
+            options: [
+                "Protect watersheds and conserve water",
+                "Increase water waste",
+                "Remove forests around rivers",
+                "Ignore conservation efforts"
+            ],
+            correct: 0,
+            explanation: "Protecting watersheds and conserving water ensures long-term freshwater availability."
+        }, {
+            id: 414,
+            text: "Why should communities evaluate environmental impacts before starting major projects?",
+            context: "",
+            options: [
+                "To prevent unintended environmental damage",
+                "To increase pollution",
+                "To avoid conservation",
+                "To reduce scientific evidence"
+            ],
+            correct: 0,
+            explanation: "Environmental impact assessments help identify and prevent potential harm before it occurs."
+        }, {
+            id: 415,
+            text: "Which proposal best demonstrates evidence-based environmental planning?",
+            context: "",
+            options: [
+                "Using scientific data to guide decisions",
+                "Ignoring environmental studies",
+                "Making decisions without evidence",
+                "Focusing only on short-term benefits"
+            ],
+            correct: 0,
+            explanation: "Evidence-based planning uses scientific data to make informed, effective decisions."
+        }, {
+            id: 416,
+            text: "A forest loses most of its large trees due to illegal logging. Which effect is likely to occur first?",
+            context: "",
+            options: [
+                "Habitat loss for many organisms",
+                "Increased biodiversity",
+                "Improved soil stability",
+                "Better water retention"
+            ],
+            correct: 0,
+            explanation: "Large trees provide habitats for many species; their loss immediately reduces available habitat."
+        }, {
+            id: 417,
+            text: "After mangroves were removed, a coastal village experienced severe storm damage. Which explanation is most reasonable?",
+            context: "",
+            options: [
+                "Mangroves help protect coastlines from storms.",
+                "Mangroves increase typhoon strength.",
+                "Mangroves cause coastal erosion.",
+                "Mangroves attract disasters."
+            ],
+            correct: 0,
+            explanation: "Mangroves act as natural storm barriers; their removal increases coastal vulnerability."
+        }, {
+            id: 418,
+            text: "Scientists observe that one species has disappeared from an ecosystem. Why might they monitor other species closely?",
+            context: "",
+            options: [
+                "Ecosystem components are interconnected.",
+                "Species never influence one another.",
+                "Biodiversity is unrelated to ecosystem health.",
+                "Extinction benefits ecosystems."
+            ],
+            correct: 0,
+            explanation: "Species are interconnected; losing one can affect others, so monitoring is essential."
+        }, {
+            id: 419,
+            text: "Which action best protects ecosystem services?",
+            context: "",
+            options: [
+                "Conserving forests and watersheds",
+                "Expanding deforestation",
+                "Encouraging pollution",
+                "Ignoring biodiversity"
+            ],
+            correct: 0,
+            explanation: "Forests and watersheds provide essential services like clean water and flood control."
+        }, {
+            id: 420,
+            text: "Why are healthy ecosystems valuable to humans?",
+            context: "",
+            options: [
+                "They provide resources and environmental benefits.",
+                "They prevent all natural disasters.",
+                "They eliminate resource needs.",
+                "They make conservation unnecessary."
+            ],
+            correct: 0,
+            explanation: "Healthy ecosystems provide food, water, medicine, and other essential services."
+        }, {
+            id: 421,
+            text: "Which statement best describes sustainability?",
+            context: "",
+            options: [
+                "Meeting present needs without compromising future generations.",
+                "Using resources as quickly as possible.",
+                "Ignoring environmental impacts.",
+                "Maximizing waste production."
+            ],
+            correct: 0,
+            explanation: "Sustainability balances current needs with long-term resource and ecosystem protection."
+        }, {
+            id: 422,
+            text: "A country depends heavily on fossil fuels. Which transition is most sustainable?",
+            context: "",
+            options: [
+                "Gradually increasing renewable energy use",
+                "Increasing coal consumption",
+                "Eliminating conservation efforts",
+                "Expanding pollution-intensive industries"
+            ],
+            correct: 0,
+            explanation: "Transitioning to renewables reduces fossil fuel dependence and environmental impact."
+        }, {
+            id: 423,
+            text: "A community protects forests, conserves water, and uses renewable energy. Which concept is being applied?",
+            context: "",
+            options: [
+                "Sustainable resource management",
+                "Resource depletion",
+                "Environmental neglect",
+                "Pollution expansion"
+            ],
+            correct: 0,
+            explanation: "Protecting forests, conserving water, and using renewables are key sustainable management practices."
+        }, {
+            id: 424,
+            text: "Why should environmental resources be conserved?",
+            context: "",
+            options: [
+                "Future generations will depend on them.",
+                "Conservation has no benefits.",
+                "Resources are unlimited.",
+                "Ecosystems do not require protection."
+            ],
+            correct: 0,
+            explanation: "Conservation ensures resources remain available for future generations."
+        }, {
+            id: 425,
+            text: "Which policy best supports long-term environmental health?",
+            context: "",
+            options: [
+                "Balancing economic, social, and environmental needs",
+                "Ignoring environmental impacts",
+                "Focus only on short-term profits",
+                "Maximizing resource waste"
+            ],
+            correct: 0,
+            explanation: "Balancing all three pillars of sustainability ensures long-term environmental health."
+        }, {
+            id: 426,
+            text: "A city wants to reduce flooding, protect wildlife, and improve air quality with one project. Which project should leaders choose?",
+            context: "",
+            options: [
+                "Large-scale native tree planting",
+                "Expansion of parking areas",
+                "More coal power plants",
+                "Open waste burning"
+            ],
+            correct: 0,
+            explanation: "Tree planting reduces runoff (flooding), provides habitat (wildlife), and absorbs CO₂ (air quality)."
+        }, {
+            id: 427,
+            text: "Which action would provide benefits for climate, biodiversity, and water conservation simultaneously?",
+            context: "",
+            options: [
+                "Protecting forests",
+                "Increasing deforestation",
+                "Burning waste",
+                "Expanding landfills"
+            ],
+            correct: 0,
+            explanation: "Forests absorb CO₂ (climate), provide habitats (biodiversity), and protect watersheds (water)."
+        }, {
+            id: 428,
+            text: "What is the strongest argument for preserving watersheds?",
+            context: "",
+            options: [
+                "Communities depend on them for freshwater resources.",
+                "Watersheds increase pollution.",
+                "Watersheds reduce biodiversity.",
+                "Watersheds create resource shortages."
+            ],
+            correct: 0,
+            explanation: "Watersheds supply drinking water, making their preservation essential for community survival."
+        }, {
+            id: 429,
+            text: "A mayor must choose between a short-term profit project and a conservation project that benefits future generations. Which choice aligns more closely with sustainability?",
+            context: "",
+            options: [
+                "Conservation project",
+                "Short-term profit project only",
+                "Neither option",
+                "The project with more waste production"
+            ],
+            correct: 0,
+            explanation: "Sustainability prioritizes long-term benefits over short-term gains."
+        }, {
+            id: 430,
+            text: "Which environmental problem is least likely to be solved by one person acting alone?",
+            context: "",
+            options: [
+                "Climate change",
+                "Turning off a faucet",
+                "Reusing a bottle",
+                "Composting food scraps"
+            ],
+            correct: 0,
+            explanation: "Climate change requires collective action at global scale, not individual effort alone."
+        }, {
+            id: 431,
+            text: "Why is biodiversity often used as an indicator of ecosystem health?",
+            context: "",
+            options: [
+                "Healthy ecosystems generally support a variety of species.",
+                "Biodiversity increases pollution.",
+                "Species diversity weakens ecosystems.",
+                "Biodiversity is unrelated to environmental conditions."
+            ],
+            correct: 0,
+            explanation: "High biodiversity indicates a healthy, functioning ecosystem with balanced interactions."
+        }, {
+            id: 432,
+            text: "Why do scientists encourage the use of multiple environmental indicators rather than one?",
+            context: "",
+            options: [
+                "Environmental systems are complex.",
+                "One indicator explains everything.",
+                "Data are unnecessary.",
+                "Environmental issues are simple."
+            ],
+            correct: 0,
+            explanation: "Ecosystems are complex, so multiple indicators provide a more complete picture of health."
+        }, {
+            id: 433,
+            text: "Which evidence would best support a claim that an ecosystem is recovering?",
+            context: "",
+            options: [
+                "Increasing populations of native species",
+                "Increasing pollution levels",
+                "Decreasing biodiversity",
+                "Expanding habitat destruction"
+            ],
+            correct: 0,
+            explanation: "Rising native species populations indicate successful recovery of ecosystem health."
+        }, {
+            id: 434,
+            text: "A school wants to demonstrate environmental leadership. Which action has the broadest impact?",
+            context: "",
+            options: [
+                "Comprehensive sustainability program involving waste, water, and energy conservation",
+                "Increasing disposable product use",
+                "Ignoring environmental practices",
+                "Eliminating recycling"
+            ],
+            correct: 0,
+            explanation: "A comprehensive program addresses multiple environmental issues, showing leadership."
+        }, {
+            id: 435,
+            text: "Which factor is most important when evaluating an environmental solution?",
+            context: "",
+            options: [
+                "Long-term effectiveness",
+                "Popularity alone",
+                "Short-term convenience only",
+                "Minimum planning"
+            ],
+            correct: 0,
+            explanation: "A solution must be effective over the long term to be truly sustainable."
+        }, {
+            id: 436,
+            text: "A region suffers from flooding, habitat loss, and declining water quality. Which single strategy would address all three issues most effectively?",
+            context: "",
+            options: [
+                "Reforestation and watershed protection",
+                "Increasing land clearing",
+                "Expanding dumpsites",
+                "Increasing fossil fuel use"
+            ],
+            correct: 0,
+            explanation: "Reforestation and watershed protection reduce flooding, restore habitats, and improve water quality."
+        }, {
+            id: 437,
+            text: "Which community is most likely to achieve environmental sustainability?",
+            context: "",
+            options: [
+                "A community practicing conservation, pollution prevention, and resource management",
+                "A community ignoring environmental laws",
+                "A community increasing waste production",
+                "A community removing natural habitats"
+            ],
+            correct: 0,
+            explanation: "Conservation, pollution prevention, and resource management are pillars of sustainability."
+        }, {
+            id: 438,
+            text: "Why is community participation important in environmental protection?",
+            context: "",
+            options: [
+                "Environmental challenges require collective action.",
+                "Governments alone can solve all issues.",
+                "Individual actions have no impact.",
+                "Environmental protection is unnecessary."
+            ],
+            correct: 0,
+            explanation: "Environmental issues are complex and require participation from all sectors of society."
+        }, {
+            id: 439,
+            text: "A town follows environmental laws, protects biodiversity, conserves water, and promotes renewable energy. Which statement best describes the town?",
+            context: "",
+            options: [
+                "It demonstrates sustainable environmental governance.",
+                "It is increasing environmental risks.",
+                "It is reducing ecosystem health.",
+                "It ignores conservation principles."
+            ],
+            correct: 0,
+            explanation: "The town's actions show a comprehensive, sustainable governance approach."
+        }, {
+            id: 440,
+            text: "Which action best reflects responsible citizenship?",
+            context: "",
+            options: [
+                "Making decisions that consider environmental consequences",
+                "Ignoring environmental impacts",
+                "Increasing waste intentionally",
+                "Supporting pollution"
+            ],
+            correct: 0,
+            explanation: "Responsible citizens consider how their actions affect the environment and future generations."
+        }, {
+            id: 441,
+            text: "Which environmental action most directly supports both present and future generations?",
+            context: "",
+            options: [
+                "Sustainable resource use",
+                "Resource depletion",
+                "Habitat destruction",
+                "Pollution expansion"
+            ],
+            correct: 0,
+            explanation: "Sustainable resource use ensures that both current and future needs can be met."
+        }, {
+            id: 442,
+            text: "Which concept connects climate action, biodiversity conservation, and water protection?",
+            context: "",
+            options: [
+                "Sustainability",
+                "Waste generation",
+                "Pollution increase",
+                "Resource depletion"
+            ],
+            correct: 0,
+            explanation: "Sustainability is the overarching concept that links climate, biodiversity, and water."
+        }, {
+            id: 443,
+            text: "Which statement best reflects environmental literacy?",
+            context: "",
+            options: [
+                "Using scientific understanding to make informed decisions about the environment",
+                "Memorizing facts without applying them",
+                "Ignoring evidence",
+                "Focusing only on short-term benefits"
+            ],
+            correct: 0,
+            explanation: "Environmental literacy means applying scientific knowledge to make sound environmental decisions."
+        }, {
+            id: 444,
+            text: "A student's environmental project successfully reduces waste and conserves resources. What broader principle is demonstrated?",
+            context: "",
+            options: [
+                "Responsible stewardship",
+                "Resource depletion",
+                "Increased pollution",
+                "Habitat destruction"
+            ],
+            correct: 0,
+            explanation: "Reducing waste and conserving resources demonstrates responsible environmental stewardship."
+        }, {
+            id: 445,
+            text: "Which environmental challenge requires long-term planning?",
+            context: "",
+            options: [
+                "Climate change mitigation",
+                "Throwing away one piece of paper",
+                "Measuring temperature once",
+                "Filling one recycling bin"
+            ],
+            correct: 0,
+            explanation: "Climate change requires sustained, long-term strategies and planning to address."
+        }, {
+            id: 446,
+            text: "Why should decisions about natural resources include scientific evidence?",
+            context: "",
+            options: [
+                "Evidence improves the quality of decisions.",
+                "Evidence is unnecessary.",
+                "Evidence prevents conservation.",
+                "Evidence increases environmental problems."
+            ],
+            correct: 0,
+            explanation: "Scientific evidence provides reliable data that leads to better resource management decisions."
+        }, {
+            id: 447,
+            text: "Which outcome best reflects successful environmental management?",
+            context: "",
+            options: [
+                "Healthy ecosystems, cleaner environments, and sustainable resource use",
+                "Increased pollution and habitat loss",
+                "Declining biodiversity",
+                "Greater resource depletion"
+            ],
+            correct: 0,
+            explanation: "Successful management results in healthy ecosystems, clean environments, and sustainable use."
+        }, {
+            id: 448,
+            text: "Which action is most consistent with the idea of stewardship?",
+            context: "",
+            options: [
+                "Caring for resources so others can benefit in the future",
+                "Using resources without limits",
+                "Ignoring conservation needs",
+                "Prioritizing waste generation"
+            ],
+            correct: 0,
+            explanation: "Stewardship means responsibly managing resources for the benefit of future generations."
+        }, {
+            id: 449,
+            text: "What is the strongest justification for protecting the environment?",
+            context: "",
+            options: [
+                "Human well-being depends on healthy natural systems.",
+                "The environment has no effect on people.",
+                "Conservation prevents economic activity.",
+                "Natural resources are unnecessary."
+            ],
+            correct: 0,
+            explanation: "Healthy ecosystems provide essential services that support human health and well-being."
+        }, {
+            id: 450,
+            text: "A community successfully combines conservation, responsible resource use, environmental laws, pollution prevention, and public participation. Which conclusion is most reasonable?",
+            context: "",
+            options: [
+                "The community is practicing comprehensive sustainability and environmental responsibility.",
+                "The community is increasing environmental degradation.",
+                "The community is reducing long-term resilience.",
+                "The community is ignoring environmental challenges."
+            ],
+            correct: 0,
+            explanation: "The combination of actions shows a holistic and comprehensive sustainability approach."
+        }
         ];
-
-        // =========================================================================
-        // APP STATE
-        // =========================================================================
         let questions = [...BASE_QUESTIONS];
-        const STORAGE_KEY = 'eco-reviewer-250-v1';
+        const STORAGE_KEY = 'eco-reviewer-450-v1';
 
         const state = {
             currentIndex: 0,
@@ -3062,15 +5465,38 @@
         function getPartRanges() {
             const parts = [];
             const total = questions.length;
-            const perPart = 50;
+            const partCount = Math.max(partTabButtons.length || PART_DESCRIPTIONS.length || 1, 1);
+
+            if (partCount <= 5) {
+                const perPart = Math.ceil(total / partCount) || 1;
+                for (let i = 0; i < partCount; i++) {
+                    const start = i * perPart;
+                    const end = Math.min(start + perPart - 1, total - 1);
+                    if (start < total) {
+                        parts.push({ start, end, count: end - start + 1 });
+                    } else {
+                        parts.push({ start: total, end: total - 1, count: 0 });
+                    }
+                }
+                return parts;
+            }
+
+            const regularSize = 50;
             for (let i = 0; i < 5; i++) {
-                const start = i * perPart;
-                const end = Math.min(start + perPart - 1, total - 1);
+                const start = i * regularSize;
+                const end = Math.min(start + regularSize - 1, total - 1);
                 if (start < total) {
                     parts.push({ start, end, count: end - start + 1 });
                 } else {
                     parts.push({ start: total, end: total - 1, count: 0 });
                 }
+            }
+
+            const finalStart = 5 * regularSize;
+            if (finalStart < total) {
+                parts.push({ start: finalStart, end: total - 1, count: total - finalStart });
+            } else {
+                parts.push({ start: total, end: total - 1, count: 0 });
             }
             return parts;
         }
@@ -3521,7 +5947,7 @@
         correctCountDisplay.textContent = state.correctCount;
         wrongCountDisplay.textContent = state.wrongCount;
 
-        console.log('🌿 Eco-Reviewer loaded with 250 questions (5 parts × 50)');
+        console.log('🌿 Eco-Reviewer loaded with 450 questions (6 parts total)');
         console.log('💡 Tips: Use ← → arrow keys to navigate, or 1-4 keys to select answers.');
     </script>
 
